@@ -1,0 +1,10 @@
+# Hanya file aplikasi yang dipublikasikan; file/folder baru harus ditambahkan di sini.
+/*
+!/index.html
+!/manifest.webmanifest
+!/sw.js
+!/css
+!/fonts
+!/icons
+!/js
+.DS_Store

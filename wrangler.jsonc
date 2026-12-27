@@ -1,0 +1,7 @@
+{
+  "name": "garasiku",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "." },
+  "workers_dev": true,
+  "routes": [{ "pattern": "garasiku.dikodeworks.my.id", "custom_domain": true }]
+}
