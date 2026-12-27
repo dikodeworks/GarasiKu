@@ -50,6 +50,7 @@ Skrip lain: `npm test` (cek logika jatuh tempo & kalender), `npm run vendor` (sa
   jatuh tempo pajak/SIM dan 7 hari sebelum servis (atau hari ini bila sudah dekat/terlewat).
 - Data milik **satu browser + satu domain**. Ganti domain/subdomain = data tidak ikut. Pindahkan dengan Export/Import JSON.
 - **iOS:** aplikasi di Layar Utama memakai penyimpanan terpisah dari Safari. Impor backup setelah memasang.
+- **Foto kwitansi:** salinannya disimpan di perangkat (IndexedDB), tidak diunggah, dan **tidak ikut** di Export Backup JSON.
 - Lakukan **Export Backup JSON** berkala (Pengaturan). Membersihkan data situs di browser akan menghapus data.
 
 ## Struktur

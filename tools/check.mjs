@@ -34,4 +34,8 @@ run(`
   });`);
 assert.equal(run(`getReminders().map(r => r.kind + ':' + r.status).join()`), 'tax:TERLEWAT,sim:SEGERA,service:AMAN');
 assert.equal(run(`getReminders()[2].logId`), 'new');
+
+// Foto kwitansi: id tetap terbawa (muat ulang & impor), dibersihkan, dan kosong untuk data lama
+const photos = JSON.parse(run(`JSON.stringify(sanitizeData({ serviceLogs: [{ photo: 'p_1' }, { photo: "x')" }, {}] }).serviceLogs.map(s => s.photo))`));
+assert.deepEqual(photos, ['p_1', 'x__', '']);
 console.log('OK');
