@@ -5,8 +5,9 @@ import opentype from 'opentype.js';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 mkdirSync('icons', { recursive: true });
 
-const INK = '#141414', RED = '#D63333', BG = '#FFFFFF', BORDER = '#E5E5E5';
-const buf = readFileSync('node_modules/@fontsource/open-sans/files/open-sans-latin-800-normal.woff');
+const INK = '#111111', RED = '#ff3b30', BG = '#FFFFFF', BORDER = '#E5E5E5';
+// Google Sans 700, hanya berisi huruf wordmark (opentype.js tidak membaca woff2)
+const buf = readFileSync('tools/google-sans-700-wordmark.ttf');
 const font = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
 const adv = (t, s) => font.getAdvanceWidth(t, s);
 const path = (t, x, y, s, fill) => `<path d="${font.getPath(t, x, y, s).toPathData(2)}" fill="${fill}"/>`;

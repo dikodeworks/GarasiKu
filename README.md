@@ -1,4 +1,4 @@
-# Garasiku PWA v1.1.0 — by DikodeWorks
+# Garasiku PWA v1.2.0 — by DikodeWorks
 
 Pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan **lokal** (localStorage), semua aset di-bundle
 (tanpa CDN), sehingga aplikasi berjalan **offline** setelah dibuka sekali.
@@ -25,7 +25,7 @@ location = /manifest.webmanifest { default_type application/manifest+json; add_h
 ## 3. Cara pasang
 | Platform | Langkah |
 |---|---|
-| Android (Chrome) | Tombol **Pasang** di banner / Pengaturan, atau menu ⋮ → Instal aplikasi |
+| Android (Chrome) | Tombol **Pasang Garasiku** di Pengaturan, atau menu ⋮ → Instal aplikasi |
 | iPhone / iPad | Safari → **Bagikan** → **Tambah ke Layar Utama** (iOS 16.4+ juga bisa dari browser lain) |
 | macOS | Safari 17+: **File → Tambahkan ke Dock**. Chrome/Edge: ikon pasang di address bar |
 | Windows | Edge/Chrome: ikon pasang di address bar, atau menu ⋯ → Aplikasi → Instal |
@@ -43,18 +43,22 @@ Jika lupa `npm run build`, perubahan tidak akan terdeteksi oleh service worker.
 > halaman utama di-cache lewat `./` dan respons hasil redirect dibersihkan di `sw.template.js`. Jangan ditambahkan kembali.
 > Jika browser masih menyimpan service worker lama yang rusak: DevTools → Application → Service Workers → Unregister, lalu Clear site data.
 
-Skrip lain: `npm run vendor` (salin Chart.js/Lucide/font dari node_modules), `npm run icons` (buat ulang ikon).
+Skrip lain: `npm test` (cek logika jatuh tempo & kalender), `npm run vendor` (salin Chart.js/Lucide/font dari node_modules), `npm run icons` (buat ulang ikon).
 
 ## 5. Catatan data
+- **Pengingat:** aplikasi tidak mengirim notifikasi sendiri. Tombol **Kalender** membuat acara Google Calendar 30 hari sebelum
+  jatuh tempo pajak/SIM dan 7 hari sebelum servis (atau hari ini bila sudah dekat/terlewat).
 - Data milik **satu browser + satu domain**. Ganti domain/subdomain = data tidak ikut. Pindahkan dengan Export/Import JSON.
 - **iOS:** aplikasi di Layar Utama memakai penyimpanan terpisah dari Safari. Impor backup setelah memasang.
 - Lakukan **Export Backup JSON** berkala (Pengaturan). Membersihkan data situs di browser akan menghapus data.
 
 ## Struktur
+Header dan footer mengikuti gaya [dikodeworks.id](https://dikodeworks.id) (blok CSS "Header & footer" di `index.html`).
+
 ```
 index.html            aplikasi (Tailwind class discan dari file ini)
 manifest.webmanifest  identitas PWA + pintasan (Servis, Pajak, SIM)
 sw.js                 service worker (HASIL BUILD — edit sw.template.js)
-css/ js/ fonts/       aset lokal (Tailwind terkompilasi, Chart.js, Lucide, Open Sans, JetBrains Mono)
+css/ js/ fonts/       aset lokal (Tailwind terkompilasi, Chart.js, Lucide, Google Sans)
 icons/                ikon any + maskable + apple-touch + favicon
 ```

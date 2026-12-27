@@ -7,7 +7,7 @@
     <meta name="description" content="Garasiku: pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan lokal dan bisa dipakai tanpa internet.">
 
     <!-- PWA -->
-    <meta name="theme-color" content="#F6F7F9">
+    <meta name="theme-color" content="#FFFFFF">
     <meta name="color-scheme" content="light">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
@@ -28,17 +28,17 @@
 
     <style>
         body {
-            font-family: 'Google Sans', 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
 
         /* Semua judul memakai Google Sans */
         h1, h2, h3, h4 {
-            font-family: 'Google Sans', 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 9999px; }
         
         /* Exact Width Logo Alignment for by DikodeWorks. */
         .logo-subtitle {
@@ -50,13 +50,13 @@
             letter-spacing: -0.02em;
             line-height: 1;
             text-transform: none;
-            color: #666666;
+            color: #525252;
         }
 
         .range-btn.active {
-            background-color: #D63333;
+            background-color: #111111;
             color: #ffffff;
-            border-color: #D63333;
+            border-color: #111111;
         }
     
         /* ---------- PWA / perangkat ---------- */
@@ -64,11 +64,10 @@
         body {
             overscroll-behavior-y: none;
             -webkit-tap-highlight-color: transparent;
+            background-image: url('css/bg.svg');
             padding-left: env(safe-area-inset-left);
             padding-right: env(safe-area-inset-right);
         }
-        header.sticky { padding-top: max(0.875rem, env(safe-area-inset-top)); }
-        footer.mt-auto { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { scrollbar-width: none; }
         /* iOS zoom otomatis saat fokus ke input < 16px */
@@ -76,239 +75,167 @@
             input, select, textarea { font-size: 16px !important; }
         }
 
-        /* ---------- Navigasi mobile ---------- */
-        .mnav-btn { padding: 0.25rem 1rem; font-size: 0.75rem; line-height: 1rem; font-weight: 700; border-radius: 9999px; white-space: nowrap; border: 1px solid transparent; }
-        .mnav-on  { background: #141414; color: #fff; border-color: #141414; }
-        .mnav-off { background: #fff; color: #404040; border-color: #d4d4d4; }
+        :focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+
+        /* ---------- Header: samakan dengan dikodeworks.id ---------- */
+        .site-width, .site-head { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+        .site-head { position: sticky; top: calc(16px + env(safe-area-inset-top)); z-index: 30; margin-top: calc(16px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; padding: 0 12px 0 24px; border-radius: 16px; background: rgba(255, 255, 255, .92); box-shadow: inset 0 0 0 1px rgba(46, 70, 112, .1); }
+        .site-brand { display: inline-flex; align-items: center; font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: #111111; }
+        .logo-dot { width: .22em; height: .22em; margin-left: .08em; margin-top: .3em; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 12px rgba(255, 59, 48, .7); animation: logo-blink 1.2s steps(2, start) infinite; }
+        @keyframes logo-blink { to { visibility: hidden; } }
+        @media (prefers-reduced-motion: reduce) { .logo-dot { animation: none; } }
+        .nav-btn, .head-link { min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 16px; font-weight: 500; color: #111111; }
+        .nav-btn:hover, .head-link:hover, .nav-btn[aria-current="page"] { background: #ededed; }
+        .nav-btn[aria-current="page"] { font-weight: 600; }
+        .head-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; }
+
+        .ticker { width: 100%; margin: 32px 0 12px; transform: skewY(-1deg); }
+        .ticker > span { flex: none; min-width: 100%; padding: 14px 0; white-space: nowrap; animation: ticker linear infinite; }
+        .ticker:hover > span, .ticker:focus-visible > span { animation-play-state: paused; }
+        .ticker i { display: inline-block; width: 6px; height: 6px; margin: 0 24px; border-radius: 50%; background: #fff; vertical-align: middle; }
+        @keyframes ticker { to { transform: translateX(-100%); } }
+        @media (prefers-reduced-motion: reduce) {
+            .ticker > span { flex: 1; min-width: 0; white-space: normal; animation: none; }
+            .ticker > span + span { display: none; }
+            .ticker > span > span { display: block; padding: 2px 16px; }
+            .ticker i { margin: 0 10px 0 0; }
+        }
+
+        #notifModal { margin: calc(92px + env(safe-area-inset-top)) max(24px, calc((100vw - 1160px) / 2)) auto auto; max-height: calc(100vh - 116px); }
+        /* Judul gaya balap; garis tepi menebalkan karena Google Sans berhenti di 700 */
+        h2, h3, .display { font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: -.03em; line-height: 1; -webkit-text-stroke: .025em currentColor; }
+        .hero-title { font-size: clamp(2.75rem, 12vw, 8.75rem); line-height: .92; margin-left: -.06em; }
+        .card-dark .text-late { color: #FF6B60; }
+
+        /* Footer: salinan dari bootcamp.dikodeworks.my.id */
+        .site-foot { margin-top: auto; line-height: 1.6; color: #111111; }
+        .foot-panel { display: grid; gap: 28px; padding: 24px 18px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(46, 70, 112, .1); font-size: 15px; }
+        .site-foot h2 { margin-bottom: 10px; font-size: 20px; font-style: normal; text-transform: none; line-height: 1.1; -webkit-text-stroke: 0; }
+        .site-foot h2 .logo-dot { display: inline-block; margin-top: 0; box-shadow: none; }
+        .site-foot p { color: #333333; }
+        .foot-about br { display: none; }
+        .foot-panel section > a { display: flex; align-items: center; gap: 10px; width: fit-content; font-weight: 500; }
+        .foot-panel section > a span { text-decoration: underline; text-underline-offset: 4px; }
+        .foot-panel section > a:hover { color: #c9271b; }
+        .line-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .social { display: flex; align-items: center; margin-left: -6px; }
+        .social a { display: grid; place-items: center; padding: 6px; }
+        .social svg { width: 20px; height: 20px; }
+        .social strong { margin-left: 4px; font-weight: 500; }
+        .site-foot .legal { padding: 16px 0 28px; text-align: center; font-size: 14px; color: #5a5d63; }
+        .legal a { text-decoration: underline; text-underline-offset: 3px; }
+        @media (min-width: 640px) {
+            .foot-panel { grid-template-columns: 1fr 1fr; padding: 32px 24px; font-size: 17px; }
+            .foot-about { grid-column: 1 / -1; }
+            .foot-about br { display: inline; }
+            .site-foot h2 { margin-bottom: 16px; font-size: 24px; }
+            .foot-panel section:not(.foot-about) p { font-size: 16px; }
+        }
+        @media (min-width: 1180px) {
+            .foot-panel { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+            .foot-about { grid-column: auto; }
+        }
+
+        dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+        dialog { max-height: 90vh; overflow-y: auto; }
+
+        .plate { display: inline-block; border: 2px solid #111111; border-radius: 0.375rem; background: #fff; padding: 0.125rem 0.625rem; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
+
+        @media (max-width: 767px) {
+            button, select, .btn-link { min-height: 44px; min-width: 44px; }
+            body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+            #mainNav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid #E5E5E5; padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom)); }
+            .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; padding: 0.375rem 0; font-size: 0.75rem; }
+            .site-width, .site-head { width: calc(100% - 32px); }
+            .site-head { top: calc(12px + env(safe-area-inset-top)); margin-top: calc(12px + env(safe-area-inset-top)); height: 60px; padding: 0 8px 0 18px; }
+            .site-brand { font-size: 21px; }
+            #notifModal { margin: calc(80px + env(safe-area-inset-top)) auto auto; max-height: calc(100vh - 170px); }
+            .foot-panel section > a, .social a { min-height: 44px; }
+            .social a { min-width: 44px; }
+            .social { margin-left: -12px; }
+            .above-nav { bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
+
+            /* Tabel menjadi daftar kartu agar status & tanggal tidak terpotong */
+            .stack-table thead { display: none; }
+            .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; text-align: left; }
+            .stack-table tr { padding: 0.75rem 1rem; }
+            .stack-table td { padding: 0.25rem 0; }
+            .stack-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; color: #525252; }
+        }
 
         html { color-scheme: light; }
     </style>
 </head>
-<body class="bg-[#F6F7F9] text-[#141414] font-sans min-h-full flex flex-col transition-colors duration-200">
+<body class="bg-white text-ink font-sans min-h-full flex flex-col transition-colors duration-200">
 
-    <!-- MAILGATE HEADER BAR -->
-    <header class="border-b border-neutral-200/80 bg-white/95 backdrop-blur sticky top-0 z-30 px-4 sm:px-8 py-3.5">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            
-            <!-- LEFT: LOGO BLOCK -->
-            <div class="flex flex-col select-none cursor-pointer shrink-0" onclick="switchTab('dashboard')">
-                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#141414] leading-none">
-                    GarasiKu<span class="text-[#D63333] animate-pulse inline-block font-semibold">.</span>
-                </h1>
-                <div class="logo-subtitle mt-1">
-                    <span>b</span><span>y</span><span>&nbsp;</span><span>D</span><span>i</span><span>k</span><span>o</span><span>d</span><span>e</span><span>W</span><span>o</span><span>r</span><span>k</span><span>s</span><span class="text-[#D63333] font-bold">.</span>
-                </div>
+    <!-- HEADER: ukuran & gaya sama dengan dikodeworks.id -->
+    <header class="site-head">
+        <a href="./" class="flex flex-col select-none shrink-0" onclick="switchTab('dashboard'); return false;">
+            <h1 class="site-brand">GarasiKu<span class="logo-dot" aria-hidden="true"></span></h1>
+            <div class="logo-subtitle mt-1">
+                <span>b</span><span>y</span><span>&nbsp;</span><span>D</span><span>i</span><span>k</span><span>o</span><span>d</span><span>e</span><span>W</span><span>o</span><span>r</span><span>k</span><span>s</span><span class="text-brand font-bold">.</span>
             </div>
+        </a>
 
-            <!-- RIGHT: ALL NAVIGATION & ACTION CONTROLS -->
-            <div class="hidden md:flex items-center space-x-3">
-                <!-- SLIDING PILL NAVIGATION BAR -->
-                <nav id="navPillContainer" class="relative flex items-center bg-white border border-neutral-300/80 rounded-full p-1 shadow-sm select-none">
-                    <!-- Dynamic Sliding Capsule Glider -->
-                    <div id="navGlider" class="absolute top-1 bottom-1 bg-[#141414] rounded-full transition-all duration-300 ease-out shadow-sm pointer-events-none"></div>
-
-                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="relative z-10 px-5 py-1.5 text-xs font-bold rounded-full transition-colors duration-200 text-white">
-                        Ringkasan
-                    </button>
-
-                    <!-- DROPDOWN PENCATATAN -->
-                    <div class="relative z-10 inline-block text-left" id="pencatatanDropdownContainer">
-                        <button onclick="togglePencatatanDropdown()" id="tab-pencatatan" class="px-5 py-1.5 text-xs font-bold rounded-full transition-colors duration-200 text-neutral-600 inline-flex items-center space-x-1.5">
-                            <span id="pencatatanLabel">Pencatatan</span>
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-                        </button>
-
-                        <div id="pencatatanMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-neutral-200 shadow-xl py-1.5 z-50 text-xs font-medium">
-                            <button onclick="selectPencatatanSubTab('vehicles')" class="w-full text-left px-4 py-2 hover:bg-neutral-100 text-[#141414] flex items-center space-x-2">
-                                <i data-lucide="car" class="w-4 h-4 text-[#D63333]"></i>
-                                <span>Kendaraan</span>
-                            </button>
-                            <button onclick="selectPencatatanSubTab('service')" class="w-full text-left px-4 py-2 hover:bg-neutral-100 text-[#141414] flex items-center space-x-2">
-                                <i data-lucide="wrench" class="w-4 h-4 text-[#D63333]"></i>
-                                <span>Servis</span>
-                            </button>
-                            <button onclick="selectPencatatanSubTab('pajak')" class="w-full text-left px-4 py-2 hover:bg-neutral-100 text-[#141414] flex items-center space-x-2">
-                                <i data-lucide="receipt" class="w-4 h-4 text-[#D63333]"></i>
-                                <span>Pajak</span>
-                            </button>
-                            <button onclick="selectPencatatanSubTab('sim')" class="w-full text-left px-4 py-2 hover:bg-neutral-100 text-[#141414] flex items-center space-x-2">
-                                <i data-lucide="id-card" class="w-4 h-4 text-[#D63333]"></i>
-                                <span>SIM</span>
-                            </button>
-                        </div>
-                    </div>
-                </nav>
-
-                <!-- PENGATURAN BUTTON -->
-                <button onclick="openSettingsModal()" class="inline-flex items-center space-x-1.5 px-4 py-1.5 text-xs font-bold rounded-full border border-neutral-300/80 hover:bg-neutral-100 transition shadow-sm bg-white text-[#141414]">
-                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
-                    <span>Pengaturan</span>
+        <div class="flex items-center gap-1">
+            <nav id="mainNav" aria-label="Menu utama" class="md:flex items-center gap-1">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-btn">
+                    <i data-lucide="warehouse" class="w-5 h-5 md:hidden"></i>
+                    <span>Garasi</span>
                 </button>
-            </div>
-
-            <!-- MOBILE RIGHT ACTION CONTROLS -->
-            <div class="flex md:hidden items-center space-x-2">
-                <button onclick="openSettingsModal()" class="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-bold rounded-full border border-neutral-300 bg-white text-[#141414]">
-                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
-                    <span>Pengaturan</span>
+                <button onclick="switchTab('service')" id="tab-service" class="nav-btn">
+                    <i data-lucide="wrench" class="w-5 h-5 md:hidden"></i>
+                    <span>Servis</span>
                 </button>
-            </div>
-        </div>
-
-        <!-- MOBILE NAVIGATION (RIGHT ALIGNED) -->
-        <div class="flex md:hidden items-center justify-end space-x-2 overflow-x-auto no-scrollbar pt-3 mt-2 border-t border-neutral-200/60">
-            <button onclick="switchTab('dashboard')" id="tab-dashboard-mobile" class="mnav-btn mnav-on">Ringkasan</button>
-            <div class="relative inline-block">
-                <button onclick="toggleMobilePencatatanDropdown()" id="tab-pencatatan-mobile" class="mnav-btn mnav-off inline-flex items-center space-x-1">
-                    <span id="pencatatanLabelMobile">Pencatatan</span>
-                    <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                <button onclick="switchTab('pajak')" id="tab-pajak" class="nav-btn">
+                    <i data-lucide="receipt" class="w-5 h-5 md:hidden"></i>
+                    <span>Pajak</span>
                 </button>
-                <div id="pencatatanMenuMobile" class="hidden fixed left-4 right-4 mt-2 rounded-2xl bg-white border border-neutral-200 shadow-2xl py-2 z-50 text-xs font-medium">
-                    <button onclick="selectPencatatanSubTab('vehicles')" class="w-full text-left px-4 py-2.5 hover:bg-neutral-100 flex items-center space-x-2 text-[#141414]">
-                        <i data-lucide="car" class="w-4 h-4 text-[#D63333]"></i>
-                        <span>Kendaraan</span>
-                    </button>
-                    <button onclick="selectPencatatanSubTab('service')" class="w-full text-left px-4 py-2.5 hover:bg-neutral-100 flex items-center space-x-2 text-[#141414]">
-                        <i data-lucide="wrench" class="w-4 h-4 text-[#D63333]"></i>
-                        <span>Servis</span>
-                    </button>
-                    <button onclick="selectPencatatanSubTab('pajak')" class="w-full text-left px-4 py-2.5 hover:bg-neutral-100 flex items-center space-x-2 text-[#141414]">
-                        <i data-lucide="receipt" class="w-4 h-4 text-[#D63333]"></i>
-                        <span>Pajak</span>
-                    </button>
-                    <button onclick="selectPencatatanSubTab('sim')" class="w-full text-left px-4 py-2.5 hover:bg-neutral-100 flex items-center space-x-2 text-[#141414]">
-                        <i data-lucide="id-card" class="w-4 h-4 text-[#D63333]"></i>
-                        <span>SIM</span>
-                    </button>
-                </div>
-            </div>
+                <button onclick="switchTab('sim')" id="tab-sim" class="nav-btn">
+                    <i data-lucide="id-card" class="w-5 h-5 md:hidden"></i>
+                    <span>SIM</span>
+                </button>
+            </nav>
+            <button onclick="openNotifModal()" id="notifBtn" class="head-link relative" aria-label="Notifikasi" title="Notifikasi">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span id="notifCount" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-late text-white text-[11px] leading-[18px] font-bold text-center" aria-hidden="true"></span>
+                </button>
+                <button onclick="openSettingsModal()" class="head-link" aria-label="Pengaturan" title="Pengaturan">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                </button>
         </div>
     </header>
 
+    <!-- RUNNING TEXT: hanya tampil jika ada yang perlu diurus; diklik membuka panel notifikasi -->
+    <button id="ticker" onclick="openNotifModal()" class="ticker display hidden flex shrink-0 bg-late text-white text-lg sm:text-2xl text-left overflow-hidden"></button>
+
     <!-- MAIN DASHBOARD CONTENT -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex-1 w-full space-y-6">
+    <main class="site-width py-6 flex-1">
 
         <!-- TAB 1: RINGKASAN DASHBOARD -->
         <section id="sec-dashboard" class="space-y-6">
 
-            <!-- TOP 4 STAT CARDS -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                
-                <div class="p-5 rounded-2xl border border-blue-100 bg-blue-50/50 shadow-sm flex flex-col justify-between space-y-3">
-                    <div class="flex items-center space-x-2 text-xs font-semibold text-blue-700">
-                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                        <span>Total Kendaraan</span>
-                    </div>
-                    <div>
-                        <div class="text-3xl font-extrabold font-mono text-[#141414]" id="statTotalVehicles">0</div>
-                        <p class="text-xs text-neutral-500 mt-1" id="statVehicleSub">0 Roda 2 • 0 Roda 4</p>
-                    </div>
-                </div>
+            <div id="actionPanel"></div>
+            <div id="vehiclesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                <div class="p-5 rounded-2xl border border-emerald-100 bg-emerald-50/50 shadow-sm flex flex-col justify-between space-y-3">
-                    <div class="flex items-center space-x-2 text-xs font-semibold text-emerald-700">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <span>Dokumen & Servis Aman</span>
-                    </div>
-                    <div>
-                        <div class="text-3xl font-extrabold font-mono text-emerald-700" id="statAmanCount">0</div>
-                        <p class="text-xs text-emerald-600/80 mt-1">pajak, SIM & servis aktif > 30 hari</p>
-                    </div>
-                </div>
-
-                <div class="p-5 rounded-2xl border border-amber-100 bg-amber-50/50 shadow-sm flex flex-col justify-between space-y-3">
-                    <div class="flex items-center space-x-2 text-xs font-semibold text-amber-800">
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        <span>Perlu Perhatian</span>
-                    </div>
-                    <div>
-                        <div class="text-3xl font-extrabold font-mono text-amber-600" id="statWarningCount">0</div>
-                        <p class="text-xs text-amber-700/80 mt-1" id="statWarningSub">jadwal &lt; 30 hari lagi</p>
-                    </div>
-                </div>
-
-                <div class="p-5 rounded-2xl border border-rose-100 bg-rose-50/50 shadow-sm flex flex-col justify-between space-y-3">
-                    <div class="flex items-center space-x-2 text-xs font-semibold text-rose-700">
-                        <span class="w-2 h-2 rounded-full bg-[#D63333]"></span>
-                        <span>Biaya Servis (Thn Ini)</span>
-                    </div>
-                    <div>
-                        <div class="text-2xl font-extrabold font-mono text-[#141414]" id="statYearlyCost">Rp 0</div>
-                        <p class="text-xs text-neutral-500 mt-1">total akumulasi 12 bulan</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MIDDLE ROW (4 COLS DONUT / 8 COLS LINE CHART) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-                <!-- LEFT CARD: STATUS DOKUMEN (DONUT CHART) -->
-                <div class="lg:col-span-4 p-6 rounded-2xl border border-neutral-200/80 bg-white shadow-sm flex flex-col justify-between space-y-4">
-                    <div>
-                        <h3 class="text-base font-semibold text-[#141414]">
-                            Status Dokumen<span class="text-[#D63333]">.</span>
-                        </h3>
-                        <p class="text-xs text-neutral-500 mt-0.5">Ringkasan status Pajak, SIM & Servis</p>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-4 my-2">
-                        <div class="w-32 h-32 relative shrink-0">
-                            <canvas id="donutChart"></canvas>
-                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                <span class="text-xl font-extrabold font-mono text-[#141414]" id="donutTotalCount">0</span>
-                                <span class="text-[9px] uppercase font-semibold text-neutral-400">Total</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-2.5 flex-1 text-xs font-medium">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center space-x-2">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                    <span class="text-neutral-600">Aman</span>
-                                </div>
-                                <span class="font-mono font-bold text-[#141414]" id="donutAman">0</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center space-x-2">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                                    <span class="text-neutral-600">Segera</span>
-                                </div>
-                                <span class="font-mono font-bold text-[#141414]" id="donutSegera">0</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center space-x-2">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
-                                    <span class="text-neutral-600">Terlewat</span>
-                                </div>
-                                <span class="font-mono font-bold text-[#141414]" id="donutTerlewat">0</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-3 border-t border-neutral-100 text-[11px] text-neutral-400 flex items-center justify-between">
-                        <span>Status otomatis diperbarui</span>
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>
-                    </div>
-                </div>
-
+            <div id="historyArea" class="space-y-6">
                 <!-- RIGHT CARD: TREN BIAYA SERVIS (MODERN LINE CHART) -->
-                <div class="lg:col-span-8 p-6 rounded-2xl border border-neutral-200/80 bg-white shadow-sm flex flex-col justify-between space-y-4">
+                <div class="p-6 rounded-[28px] bg-surface flex flex-col justify-between space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h3 class="text-base font-semibold text-[#141414] flex items-center space-x-2">
-                                <span>Tren Biaya Servis</span>
-                                <span class="text-[#D63333]">.</span>
+                            <h3 class="text-2xl text-ink flex items-center space-x-2">
+                                <span>Tren Biaya <span class="text-late">Servis.</span></span>
                             </h3>
-                            <div class="flex items-center space-x-3 text-xs text-neutral-500 mt-0.5">
+                            <div class="flex flex-wrap items-center gap-x-4 text-xs text-neutral-600 mt-0.5">
                                 <span class="flex items-center space-x-1.5">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-[#D63333]"></span>
-                                    <span>Total Periode Ini: <strong id="chartPeriodTotal" class="font-mono text-[#141414]">Rp 0</strong></span>
+                                                                        <span>Total periode ini: <strong id="chartPeriodTotal" class="tabular-nums text-ink">Rp 0</strong></span>
                                 </span>
+                                <span>Tahun ini: <strong id="statYearlyCost" class="tabular-nums text-ink">Rp 0</strong></span>
                             </div>
                         </div>
 
                         <!-- TIME RANGE SELECTORS -->
-                        <div class="flex flex-wrap items-center gap-1 bg-[#F0F2F5] p-1 rounded-full border border-neutral-200/70 text-[11px] font-semibold">
+                        <div class="flex flex-wrap items-center gap-1 bg-neutral-100 p-1 rounded-full border border-neutral-200/70 text-xs font-semibold">
                             <button onclick="setChartRange('3M')" id="range-3M" class="range-btn px-2.5 py-1 rounded-full transition border border-transparent">3 Bulan</button>
                             <button onclick="setChartRange('6M')" id="range-6M" class="range-btn px-2.5 py-1 rounded-full transition border border-transparent">6 Bulan</button>
                             <button onclick="setChartRange('12M')" id="range-12M" class="range-btn active px-2.5 py-1 rounded-full transition border border-transparent">12 Bulan</button>
@@ -320,26 +247,24 @@
                     </div>
                 </div>
 
-            </div>
-
             <!-- BOTTOM ROW: FULL WIDTH TABLE CARD -->
-            <div class="p-6 rounded-2xl border border-neutral-200/80 bg-white shadow-sm space-y-4">
+            <div class="p-6 rounded-[28px] bg-surface space-y-4">
                 
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-neutral-100">
                     <div>
-                        <h3 class="text-base font-semibold text-[#141414]">
-                            Jadwal & Riwayat Terkini<span class="text-[#D63333]">.</span>
+                        <h3 class="text-2xl text-ink">
+                            Jadwal & Riwayat <span class="text-late">Terkini.</span>
                         </h3>
-                        <p class="text-xs text-neutral-500">Ringkasan pengingat pajak, perpanjangan SIM, jadwal servis berikutnya, dan riwayat servis</p>
+                        <p class="text-xs text-neutral-600">Ringkasan pengingat pajak, perpanjangan SIM, jadwal servis berikutnya, dan riwayat servis</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
                         <div class="relative flex-1 sm:w-64">
-                            <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"></i>
-                            <input type="text" id="dashSearch" onkeyup="filterDashboardTable()" placeholder="Cari kendaraan, servis, SIM..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-full border border-neutral-200 bg-[#F6F7F9] text-[#141414] placeholder-neutral-400 outline-none focus:border-[#D63333]">
+                            <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-600"></i>
+                            <input type="text" id="dashSearch" oninput="filterDashboardTable()" aria-label="Cari jadwal dan riwayat" placeholder="Cari kendaraan, servis, SIM..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-full border border-neutral-200 bg-surface text-ink placeholder-neutral-500 outline-none focus:border-primary">
                         </div>
 
-                        <select id="dashStatusFilter" onchange="filterDashboardTable()" class="px-3 py-1.5 text-xs rounded-full border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                        <select id="dashStatusFilter" aria-label="Filter status" onchange="filterDashboardTable()" class="px-3 py-1.5 text-xs rounded-full border border-neutral-200 bg-surface text-ink outline-none">
                             <option value="ALL">Semua status</option>
                             <option value="AMAN">● Aman</option>
                             <option value="SEGERA">● Segera</option>
@@ -350,8 +275,8 @@
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs">
-                        <thead class="bg-[#F6F7F9]/80 font-semibold text-neutral-500 border-y border-neutral-200/60">
+                    <table class="stack-table w-full text-left text-xs">
+                        <thead class="bg-surface/80 font-semibold text-neutral-600 border-y border-neutral-200/60">
                             <tr>
                                 <th class="py-3 px-4 whitespace-nowrap">KATEGORI</th>
                                 <th class="py-3 px-4">ITEM / KENDARAAN</th>
@@ -361,62 +286,44 @@
                                 <th class="py-3 px-4 text-center whitespace-nowrap">AKSI / REMINDER</th>
                             </tr>
                         </thead>
-                        <tbody id="dashTableBody" class="divide-y divide-neutral-100">
+                        <tbody id="dashTableBody" class="divide-y divide-neutral-200">
                         </tbody>
                     </table>
                 </div>
             </div>
-
-        </section>
-
-        <!-- TAB 2: DAFTAR KENDARAAN -->
-        <section id="sec-vehicles" class="hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-lg font-semibold tracking-tight text-[#141414]">Daftar Kendaraan Saya<span class="text-[#D63333]">.</span></h2>
-                    <p class="text-xs text-neutral-500">Kelola daftar kendaraan Roda 2 & Roda 4 milik Anda.</p>
-                </div>
-                <div class="flex items-center space-x-2">
-                    <button onclick="openVehicleModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#D63333] text-white hover:bg-red-700 transition shadow-sm">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>Tambah Kendaraan</span>
-                    </button>
-                </div>
             </div>
 
-            <div id="vehiclesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            </div>
         </section>
 
         <!-- TAB 3: RIWAYAT SERVIS -->
         <section id="sec-service" class="hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-semibold tracking-tight text-[#141414]">Riwayat & Catatan Servis<span class="text-[#D63333]">.</span></h2>
-                    <p class="text-xs text-neutral-500">Catat kilometer, pergantian suku cadang, dan lokasi bengkel. Interval: Roda 2 tiap 2.000 KM / 2 bulan, Roda 4 tiap 5.000 KM / 3 bulan.</p>
+                    <h2 class="text-4xl sm:text-6xl text-ink">Riwayat & Catatan <span class="text-late">Servis.</span></h2>
+                    <p class="mt-3 text-xs text-neutral-600">Catat kilometer, pergantian suku cadang, dan lokasi bengkel. Interval: Roda 2 tiap 2.000 KM / 2 bulan, Roda 4 tiap 5.000 KM / 3 bulan.</p>
                 </div>
-                <button onclick="openServiceModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#D63333] text-white hover:bg-red-700 transition shadow-sm">
+                <button onclick="openServiceModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Tambah Catatan Servis</span>
                 </button>
             </div>
 
-            <div class="p-3 rounded-2xl border border-neutral-200/80 bg-white flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div class="flex items-center space-x-2">
-                    <span class="text-neutral-500 font-medium">Filter Kendaraan:</span>
-                    <select id="serviceVehicleFilter" onchange="renderServiceLogs()" class="px-3 py-1 rounded-full border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+            <div class="p-3 rounded-[28px] bg-surface flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center space-x-2 w-full md:w-auto">
+                    <span class="text-neutral-600 font-medium">Filter Kendaraan:</span>
+                    <select id="serviceVehicleFilter" aria-label="Filter kendaraan" onchange="renderServiceLogs()" class="flex-1 w-0 md:w-auto px-3 py-1 rounded-full border border-neutral-200 bg-surface text-ink outline-none">
                         <option value="ALL">Semua Kendaraan</option>
                     </select>
                 </div>
-                <div id="serviceLogCount" class="font-mono text-neutral-500">
+                <div id="serviceLogCount" class="tabular-nums text-neutral-600">
                     Total: 0 Catatan
                 </div>
             </div>
 
-            <div class="border border-neutral-200/80 rounded-2xl overflow-hidden bg-white shadow-sm">
+            <div class="rounded-[28px] overflow-hidden bg-surface">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs">
-                        <thead class="bg-[#F6F7F9]/80 font-mono text-neutral-500 border-b border-neutral-200/80">
+                    <table class="stack-table w-full text-left text-xs">
+                        <thead class="bg-surface/80 tabular-nums text-neutral-600 border-b border-neutral-200/80">
                             <tr>
                                 <th class="p-3.5">TANGGAL SERVIS</th>
                                 <th class="p-3.5">KENDARAAN</th>
@@ -428,7 +335,7 @@
                                 <th class="p-3.5 text-center">AKSI</th>
                             </tr>
                         </thead>
-                        <tbody id="serviceLogsTableBody" class="divide-y divide-neutral-100">
+                        <tbody id="serviceLogsTableBody" class="divide-y divide-neutral-200">
                         </tbody>
                     </table>
                 </div>
@@ -439,10 +346,10 @@
         <section id="sec-pajak" class="hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-semibold tracking-tight text-[#141414]">Pengingat Pajak Kendaraan<span class="text-[#D63333]">.</span></h2>
-                    <p class="text-xs text-neutral-500">Pantau tenggat waktu bayar Pajak Kendaraan Bermotor (PKB).</p>
+                    <h2 class="text-4xl sm:text-6xl text-ink">Pengingat Pajak <span class="text-late">Kendaraan.</span></h2>
+                    <p class="mt-3 text-xs text-neutral-600">Pantau tenggat waktu bayar Pajak Kendaraan Bermotor (PKB).</p>
                 </div>
-                <button onclick="openTaxModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#D63333] text-white hover:bg-red-700 transition shadow-sm">
+                <button onclick="openTaxModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Set Pajak Kendaraan</span>
                 </button>
@@ -456,10 +363,10 @@
         <section id="sec-sim" class="hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-semibold tracking-tight text-[#141414]">Pengingat Perpanjangan SIM<span class="text-[#D63333]">.</span></h2>
-                    <p class="text-xs text-neutral-500">Golongan SIM A, B1, B2, C, CI, CII, D, dan DI.</p>
+                    <h2 class="text-4xl sm:text-6xl text-ink">Pengingat Perpanjangan <span class="text-late">SIM.</span></h2>
+                    <p class="mt-3 text-xs text-neutral-600">Golongan SIM A, B1, B2, C, CI, CII, D, dan DI.</p>
                 </div>
-                <button onclick="openSimModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#D63333] text-white hover:bg-red-700 transition shadow-sm">
+                <button onclick="openSimModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Tambah / Update SIM</span>
                 </button>
@@ -472,237 +379,252 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="mt-auto border-t border-neutral-200/80 bg-white py-6 text-xs text-neutral-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center justify-center text-center space-y-1.5">
-            <div class="font-medium text-neutral-600">
-                © 2026 Garasiku<span class="text-[#D63333]">.</span> by DikodeWorks<span class="text-[#D63333]">.</span> All rights reserved.
+    <footer class="site-foot site-width">
+        <div class="foot-panel">
+            <section class="foot-about">
+                <h2>Tentang kami<span class="logo-dot" aria-hidden="true"></span></h2>
+                <p>Komunitas untuk semua lapisan teknologi, <br>dari automation dan AI sampai security. <br>Kami belajar sambil bikin, lalu saling berbagi.</p>
+            </section>
+            <section>
+                <h2>Kontak<span class="logo-dot" aria-hidden="true"></span></h2>
+                <p>Tanya apa saja, kami senang ngobrol.</p>
+                <a href="mailto:contact@dikodeworks.id"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6.5L2 7" /></svg><span>contact@dikodeworks.id</span></a>
+                <a href="https://wa.me/6285167777963" target="_blank" rel="noopener" aria-label="WhatsApp +62 851-6777-7963"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6l-4 4V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /><path d="M7 10h10M7 14h6" /></svg><span>+62 851-6777-7963</span></a>
+            </section>
+            <section>
+                <h2>Media sosial<span class="logo-dot" aria-hidden="true"></span></h2>
+                <p>Ikuti kabar terbaru kami di sini.</p>
+                <div class="social">
+                <a href="https://www.instagram.com/dikodeworks/" target="_blank" rel="noopener" aria-label="DikodeWorks Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="2.2" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="2" y1="22" x2="22" y2="2"><stop stop-color="#f58529"/><stop offset=".5" stop-color="#dd2a7b"/><stop offset="1" stop-color="#8134af"/></linearGradient></defs><rect x="2.1" y="2.1" width="19.8" height="19.8" rx="5.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="url(#ig)" stroke="none"/></svg></a>
+                <a href="https://www.youtube.com/@dikodeworks" target="_blank" rel="noopener" aria-label="DikodeWorks YouTube"><svg viewBox="0 0 24 24" fill="#ff0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                <a href="https://www.tiktok.com/@dikodeworks" target="_blank" rel="noopener" aria-label="DikodeWorks TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+                <strong>DikodeWorks</strong>
             </div>
-            <div class="text-neutral-400 text-[11px]">
-                Offline Vehicle Maintenance & Tax Reminders
-            </div>
+            </section>
         </div>
+        <p class="legal">&copy; <span id="footYear">2026</span> <a href="https://dikodeworks.id" target="_blank" rel="noopener">DikodeWorks</a>. Hak cipta dilindungi.</p>
     </footer>
 
+    <!-- PANEL NOTIFIKASI -->
+    <dialog id="notifModal" aria-labelledby="notifTitle" onclick="if (event.target === this) closeNotifModal()" class="bg-white border border-neutral-200 rounded-2xl max-w-md w-[calc(100%-2rem)] shadow-2xl text-ink">
+        <div class="flex justify-between items-center pl-5 pr-3 py-3 border-b border-neutral-200">
+            <h3 id="notifTitle" class="text-2xl">Notifikasi</h3>
+            <button onclick="closeNotifModal()" aria-label="Tutup" class="head-link"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="notifList"></div>
+    </dialog>
+
     <!-- MODAL PENGATURAN -->
-    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white border border-neutral-200 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <dialog id="settingsModal" class="bg-white border border-neutral-200 rounded-2xl max-w-lg w-[calc(100%-2rem)] p-6 space-y-5 shadow-2xl m-auto text-ink">
             <div class="flex justify-between items-center border-b border-neutral-100 pb-3">
-                <h3 class="text-base font-semibold text-[#141414]">Pengaturan & Backup Data<span class="text-[#D63333]">.</span></h3>
-                <button onclick="closeSettingsModal()" class="text-neutral-400 hover:text-[#141414]"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <h3 class="text-2xl text-ink">Pengaturan & Backup <span class="text-late">Data.</span></h3>
+                <button onclick="closeSettingsModal()" aria-label="Tutup" class="shrink-0 inline-flex items-center justify-center text-neutral-600 hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
 
             <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200/60 text-xs space-y-2">
-                <div class="flex items-center space-x-2 font-semibold text-[#141414]">
-                    <i data-lucide="info" class="w-4 h-4 text-[#D63333]"></i>
+                <div class="flex items-center space-x-2 font-semibold text-ink">
+                    <i data-lucide="info" class="w-4 h-4 text-ink"></i>
                     <span>Maksud & Fitur Aplikasi</span>
                 </div>
-                <p class="text-neutral-500 leading-relaxed">
+                <p class="text-neutral-600 leading-relaxed">
                     Aplikasi ini dirancang khusus untuk mempermudah pencatatan kapan terakhir melakukan service kendaraan (Roda 2 & Roda 4), pembayaran pajak tahunan (PKB), serta perpanjangan SIM (A, B1, B2, C, CI, CII, D, DI). Data Anda disimpan 100% lokal di HP/perangkat Anda secara offline.
                 </p>
             </div>
 
             <div class="space-y-3 pt-1" id="installSection">
-                <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Pasang Aplikasi (PWA)</h4>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-600">Pasang Aplikasi (PWA)</h4>
                 <div class="p-4 rounded-xl border border-neutral-200 text-xs space-y-3">
-                    <p id="installStatus" class="text-neutral-500 leading-relaxed"></p>
-                    <button id="installBtn" onclick="promptInstall()" class="hidden w-full inline-flex items-center justify-center space-x-2 py-2 rounded-full bg-[#D63333] text-white font-semibold hover:bg-red-700 transition">
+                    <p id="installStatus" class="text-neutral-600 leading-relaxed"></p>
+                    <button id="installBtn" onclick="promptInstall()" class="hidden w-full inline-flex items-center justify-center space-x-2 py-2 rounded-full bg-primary text-white font-semibold hover:bg-primary-dark transition">
                         <i data-lucide="download" class="w-4 h-4"></i>
                         <span>Pasang Garasiku</span>
                     </button>
-                    <div id="installHelp" class="space-y-1.5 text-neutral-500 leading-relaxed"></div>
+                    <div id="installHelp" class="space-y-1.5 text-neutral-600 leading-relaxed"></div>
                 </div>
-                <p class="text-[10px] text-neutral-400" id="appVersionLabel"></p>
+                <p class="text-xs text-neutral-600" id="appVersionLabel"></p>
             </div>
 
             <div class="space-y-3 pt-1">
-                <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Manajemen Data JSON</h4>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-600">Manajemen Data JSON</h4>
                 <div class="grid grid-cols-2 gap-3">
                     <button onclick="exportData()" class="flex items-center justify-center space-x-2 p-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-xs font-semibold">
-                        <i data-lucide="download" class="w-4 h-4 text-[#D63333]"></i>
+                        <i data-lucide="download" class="w-4 h-4 text-ink"></i>
                         <span>Export Backup JSON</span>
                     </button>
                     <label class="flex items-center justify-center space-x-2 p-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-xs font-semibold cursor-pointer">
-                        <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i>
+                        <i data-lucide="upload" class="w-4 h-4 text-ink"></i>
                         <span>Import Backup JSON</span>
                         <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)">
                     </label>
                 </div>
-                <button onclick="loadSampleData()" class="w-full py-2 text-xs font-medium text-neutral-500 hover:text-[#141414] underline text-center">
+                <button onclick="loadSampleData()" class="w-full py-2 text-xs font-medium text-neutral-600 hover:text-ink underline text-center">
                     Muat Ulang Data Sampel (Reset Data Demo)
                 </button>
-                <button onclick="clearAllData()" class="w-full py-2 text-xs font-medium text-red-600 hover:text-red-700 underline text-center">
+                <button onclick="clearAllData()" class="w-full py-2 text-xs font-medium text-late hover:underline underline text-center">
                     Hapus Semua Data
                 </button>
             </div>
 
-            <div class="pt-2 border-t border-neutral-100 flex justify-end">
-                <button onclick="closeSettingsModal()" class="px-4 py-1.5 rounded-full bg-[#141414] text-white text-xs font-semibold">Tutup</button>
+            <div class="pt-2 border-t border-neutral-200 flex justify-end">
+                <button onclick="closeSettingsModal()" class="px-4 py-1.5 rounded-full bg-ink text-white text-xs font-semibold">Tutup</button>
             </div>
-        </div>
-    </div>
+    </dialog>
 
     <!-- MODAL: KENDARAAN -->
-    <div id="vehicleModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white border border-neutral-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <dialog id="vehicleModal" class="bg-white border border-neutral-200 rounded-2xl max-w-md w-[calc(100%-2rem)] p-6 space-y-4 shadow-xl m-auto text-ink">
             <div class="flex justify-between items-center border-b border-neutral-100 pb-3">
-                <h3 id="vehicleModalTitle" class="text-base font-semibold text-[#141414]">Tambah Kendaraan</h3>
-                <button onclick="closeVehicleModal()" class="text-neutral-400 hover:text-[#141414]"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <h3 id="vehicleModalTitle" class="text-base font-semibold text-ink">Tambah Kendaraan</h3>
+                <button onclick="closeVehicleModal()" aria-label="Tutup" class="shrink-0 inline-flex items-center justify-center text-neutral-600 hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form id="vehicleForm" onsubmit="saveVehicle(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="vehId">
                 <div>
-                    <label class="block font-medium mb-1">Label Kendaraan</label>
-                    <input type="text" id="vehLabel" placeholder="misal: Motor Utamaku / Mobil Keluarga" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                    <label for="vehLabel" class="block font-medium mb-1">Label Kendaraan</label>
+                    <input type="text" id="vehLabel" placeholder="misal: Motor Utamaku / Mobil Keluarga" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium mb-1">Merk & Model</label>
-                    <input type="text" id="vehModel" placeholder="misal: Honda Beat 2023 / Toyota Avanza" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                    <label for="vehModel" class="block font-medium mb-1">Merk & Model</label>
+                    <input type="text" id="vehModel" placeholder="misal: Honda Beat 2023 / Toyota Avanza" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-medium mb-1">Tipe Kendaraan</label>
-                        <select id="vehType" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                        <label for="vehType" class="block font-medium mb-1">Tipe Kendaraan</label>
+                        <select id="vehType" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                             <option value="Roda 2">Roda 2 (Motor)</option>
                             <option value="Roda 4">Roda 4 (Mobil)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block font-medium mb-1">Plat Nomor</label>
-                        <input type="text" id="vehPlate" placeholder="B 1234 XYZ" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none uppercase font-mono">
+                        <label for="vehPlate" class="block font-medium mb-1">Plat Nomor</label>
+                        <input type="text" id="vehPlate" placeholder="B 1234 XYZ" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none uppercase tabular-nums">
                     </div>
                 </div>
                 <div class="pt-3 flex justify-end space-x-2">
                     <button type="button" onclick="closeVehicleModal()" class="px-4 py-2 rounded-full border border-neutral-200">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-full bg-[#D63333] text-white font-semibold">Simpan Kendaraan</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white font-semibold">Simpan Kendaraan</button>
                 </div>
             </form>
-        </div>
-    </div>
+    </dialog>
 
     <!-- MODAL: SERVIS -->
-    <div id="serviceModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white border border-neutral-200 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+    <dialog id="serviceModal" class="bg-white border border-neutral-200 rounded-2xl max-w-lg w-[calc(100%-2rem)] p-6 space-y-4 shadow-xl m-auto text-ink">
             <div class="flex justify-between items-center border-b border-neutral-100 pb-3">
-                <h3 id="serviceModalTitle" class="text-base font-semibold text-[#141414]">Catat Servis Kendaraan</h3>
-                <button onclick="closeServiceModal()" class="text-neutral-400 hover:text-[#141414]"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <h3 id="serviceModalTitle" class="text-base font-semibold text-ink">Catat Servis Kendaraan</h3>
+                <button onclick="closeServiceModal()" aria-label="Tutup" class="shrink-0 inline-flex items-center justify-center text-neutral-600 hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form id="serviceForm" onsubmit="saveServiceLog(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="srvId">
                 <div>
-                    <label class="block font-medium mb-1">Pilih Kendaraan</label>
-                    <select id="srvVehicleId" required onchange="autoCalcNextServiceDate()" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                    <label for="srvVehicleId" class="block font-medium mb-1">Pilih Kendaraan</label>
+                    <select id="srvVehicleId" required onchange="autoCalcNextServiceDate()" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                     </select>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-medium mb-1">Tanggal Servis</label>
-                        <input type="date" id="srvDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none" onchange="autoCalcNextServiceDate()">
+                        <label for="srvDate" class="block font-medium mb-1">Tanggal Servis</label>
+                        <input type="date" id="srvDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none" onchange="autoCalcNextServiceDate()">
                     </div>
                     <div>
-                        <label class="block font-medium mb-1">Odometer (KM)</label>
-                        <input type="number" id="srvOdometer" placeholder="15400" required oninput="autoCalcNextServiceDate()" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] font-mono outline-none">
+                        <label for="srvOdometer" class="block font-medium mb-1">Odometer (KM)</label>
+                        <input type="number" id="srvOdometer" inputmode="numeric" placeholder="15400" required oninput="autoCalcNextServiceDate()" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink tabular-nums outline-none">
                     </div>
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="block font-medium">Jenis Pekerjaan</label>
-                        <button type="button" onclick="addServiceItemRow('task')" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full border border-neutral-200 text-[10px] font-semibold hover:bg-neutral-50 transition">
+                        <button type="button" onclick="addServiceItemRow('task')" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full border border-neutral-200 text-xs font-semibold hover:bg-neutral-50 transition">
                             <i data-lucide="plus" class="w-3 h-3"></i>
                             <span>Tambah</span>
                         </button>
                     </div>
-                    <p class="text-[10px] text-neutral-400 mb-2">Nama pekerjaan di kiri, sub biayanya di kanan.</p>
+                    <p class="text-xs text-neutral-600 mb-2">Nama pekerjaan di kiri, sub biayanya di kanan.</p>
                     <div id="srvTaskItems" class="space-y-2"></div>
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="block font-medium">Suku Cadang Diganti</label>
-                        <button type="button" onclick="addServiceItemRow('part')" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full border border-neutral-200 text-[10px] font-semibold hover:bg-neutral-50 transition">
+                        <button type="button" onclick="addServiceItemRow('part')" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full border border-neutral-200 text-xs font-semibold hover:bg-neutral-50 transition">
                             <i data-lucide="plus" class="w-3 h-3"></i>
                             <span>Tambah</span>
                         </button>
                     </div>
-                    <p class="text-[10px] text-neutral-400 mb-2">Nama suku cadang di kiri, sub biayanya di kanan.</p>
+                    <p class="text-xs text-neutral-600 mb-2">Nama suku cadang di kiri, sub biayanya di kanan.</p>
                     <div id="srvPartItems" class="space-y-2"></div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-medium mb-1">Lokasi Bengkel</label>
-                        <input type="text" id="srvLocation" placeholder="AHASS Kebayoran" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                        <label for="srvLocation" class="block font-medium mb-1">Lokasi Bengkel</label>
+                        <input type="text" id="srvLocation" placeholder="AHASS Kebayoran" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                     </div>
                     <div>
-                        <label class="block font-medium mb-1">Total Biaya (Rp)</label>
-                        <input type="number" id="srvCost" readonly class="w-full p-2.5 rounded-xl border border-neutral-200 bg-neutral-100 text-[#141414] font-mono outline-none cursor-not-allowed" placeholder="0">
-                        <p class="text-[10px] text-neutral-400 mt-1">Otomatis dari total sub biaya.</p>
+                        <label for="srvCost" class="block font-medium mb-1">Total Biaya (Rp)</label>
+                        <input type="number" id="srvCost" readonly class="w-full p-2.5 rounded-xl border border-neutral-200 bg-neutral-100 text-ink tabular-nums outline-none cursor-not-allowed" placeholder="0">
+                        <p class="text-xs text-neutral-600 mt-1">Otomatis dari total sub biaya.</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-medium mb-1">Estimasi Servis Berikutnya</label>
-                        <input type="date" id="srvNextDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                        <label for="srvNextDate" class="block font-medium mb-1">Estimasi Servis Berikutnya</label>
+                        <input type="date" id="srvNextDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                     </div>
                     <div>
-                        <label class="block font-medium mb-1">Servis Berikutnya (KM)</label>
-                        <input type="number" id="srvNextOdometer" readonly class="w-full p-2.5 rounded-xl border border-neutral-200 bg-neutral-100 text-[#141414] font-mono outline-none cursor-not-allowed" placeholder="0">
+                        <label for="srvNextOdometer" class="block font-medium mb-1">Servis Berikutnya (KM)</label>
+                        <input type="number" id="srvNextOdometer" readonly class="w-full p-2.5 rounded-xl border border-neutral-200 bg-neutral-100 text-ink tabular-nums outline-none cursor-not-allowed" placeholder="0">
                     </div>
                 </div>
-                <p id="srvIntervalHint" class="text-[10px] text-neutral-400">Interval servis: Roda 2 tiap 2.000 KM / 2 bulan, Roda 4 tiap 5.000 KM / 3 bulan.</p>
+                <p id="srvIntervalHint" class="text-xs text-neutral-600">Interval servis: Roda 2 tiap 2.000 KM / 2 bulan, Roda 4 tiap 5.000 KM / 3 bulan.</p>
 
                 <div class="pt-3 flex justify-end space-x-2">
                     <button type="button" onclick="closeServiceModal()" class="px-4 py-2 rounded-full border border-neutral-200">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-full bg-[#D63333] text-white font-semibold">Simpan Riwayat</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white font-semibold">Simpan Riwayat</button>
                 </div>
             </form>
-        </div>
-    </div>
+    </dialog>
 
     <!-- MODAL: PAJAK -->
-    <div id="taxModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white border border-neutral-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <dialog id="taxModal" class="bg-white border border-neutral-200 rounded-2xl max-w-md w-[calc(100%-2rem)] p-6 space-y-4 shadow-xl m-auto text-ink">
             <div class="flex justify-between items-center border-b border-neutral-100 pb-3">
-                <h3 id="taxModalTitle" class="text-base font-semibold text-[#141414]">Atur Pajak Kendaraan</h3>
-                <button onclick="closeTaxModal()" class="text-neutral-400 hover:text-[#141414]"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <h3 id="taxModalTitle" class="text-base font-semibold text-ink">Atur Pajak Kendaraan</h3>
+                <button onclick="closeTaxModal()" aria-label="Tutup" class="shrink-0 inline-flex items-center justify-center text-neutral-600 hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form id="taxForm" onsubmit="saveTaxRecord(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="taxId">
                 <div>
-                    <label class="block font-medium mb-1">Pilih Kendaraan</label>
-                    <select id="taxVehicleId" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                    <label for="taxVehicleId" class="block font-medium mb-1">Pilih Kendaraan</label>
+                    <select id="taxVehicleId" required onchange="openTaxModal(this.value)" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                     </select>
                 </div>
                 <div>
-                    <label class="block font-medium mb-1">Tanggal Bayar Pajak Terakhir</label>
-                    <input type="date" id="taxLastDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none" onchange="autoCalcTaxDueDate()">
+                    <label for="taxLastDate" class="block font-medium mb-1">Tanggal Bayar Pajak Terakhir</label>
+                    <input type="date" id="taxLastDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none" onchange="autoCalcTaxDueDate()">
                 </div>
                 <div>
-                    <label class="block font-medium mb-1">Jatuh Tempo Berikutnya (+1 Tahun)</label>
-                    <input type="date" id="taxDueDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                    <label for="taxDueDate" class="block font-medium mb-1">Jatuh Tempo Berikutnya</label>
+                    <input type="date" id="taxDueDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium mb-1">Nominal Pajak PKB (Rp)</label>
-                    <input type="number" id="taxAmount" placeholder="350000" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] font-mono outline-none">
+                    <label for="taxAmount" class="block font-medium mb-1">Nominal Pajak PKB (Rp)</label>
+                    <input type="number" id="taxAmount" inputmode="numeric" placeholder="350000" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink tabular-nums outline-none">
                 </div>
 
                 <div class="pt-3 flex justify-end space-x-2">
                     <button type="button" onclick="closeTaxModal()" class="px-4 py-2 rounded-full border border-neutral-200">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-full bg-[#D63333] text-white font-semibold">Simpan Pajak</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white font-semibold">Simpan Pajak</button>
                 </div>
             </form>
-        </div>
-    </div>
+    </dialog>
 
     <!-- MODAL: SIM -->
-    <div id="simModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white border border-neutral-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+    <dialog id="simModal" class="bg-white border border-neutral-200 rounded-2xl max-w-md w-[calc(100%-2rem)] p-6 space-y-4 shadow-xl m-auto text-ink">
             <div class="flex justify-between items-center border-b border-neutral-100 pb-3">
-                <h3 id="simModalTitle" class="text-base font-semibold text-[#141414]">Atur Masa SIM</h3>
-                <button onclick="closeSimModal()" class="text-neutral-400 hover:text-[#141414]"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <h3 id="simModalTitle" class="text-base font-semibold text-ink">Atur Masa SIM</h3>
+                <button onclick="closeSimModal()" aria-label="Tutup" class="shrink-0 inline-flex items-center justify-center text-neutral-600 hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form id="simForm" onsubmit="saveSimRecord(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="simId">
                 <div>
-                    <label class="block font-medium mb-1">Golongan SIM</label>
-                    <select id="simType" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] font-semibold outline-none">
+                    <label for="simType" class="block font-medium mb-1">Golongan SIM</label>
+                    <select id="simType" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink font-semibold outline-none">
                         <option value="SIM A">SIM A (Mobil Penumpang/Barang)</option>
                         <option value="SIM B1">SIM B1 (Mobil Bus/Barang > 3.500 kg)</option>
                         <option value="SIM B2">SIM B2 (Alat Berat/Truk Gandeng)</option>
@@ -714,53 +636,38 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block font-medium mb-1">Nama Pemilik SIM</label>
-                    <input type="text" id="simOwner" placeholder="Nama sesuai SIM" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                    <label for="simOwner" class="block font-medium mb-1">Nama Pemilik SIM</label>
+                    <input type="text" id="simOwner" placeholder="Nama sesuai SIM" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium mb-1">Tanggal Terbit / Perpanjang Lalu</label>
-                    <input type="date" id="simIssueDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none" onchange="autoCalcSimExpiryDate()">
+                    <label for="simIssueDate" class="block font-medium mb-1">Tanggal Terbit / Perpanjang Lalu</label>
+                    <input type="date" id="simIssueDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none" onchange="autoCalcSimExpiryDate()">
                 </div>
                 <div>
-                    <label class="block font-medium mb-1">Masa Kadaluarsa SIM (+5 Tahun)</label>
-                    <input type="date" id="simExpiryDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none">
+                    <label for="simExpiryDate" class="block font-medium mb-1">Masa Kadaluarsa SIM (+5 Tahun)</label>
+                    <input type="date" id="simExpiryDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                 </div>
 
                 <div class="pt-3 flex justify-end space-x-2">
                     <button type="button" onclick="closeSimModal()" class="px-4 py-2 rounded-full border border-neutral-200">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-full bg-[#D63333] text-white font-semibold">Simpan SIM</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white font-semibold">Simpan SIM</button>
                 </div>
             </form>
-        </div>
-    </div>
-
-    <!-- BANNER PASANG APLIKASI -->
-    <div id="installBanner" class="hidden fixed left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-40 rounded-2xl border border-neutral-200 bg-white shadow-xl p-4 text-xs" style="bottom: calc(1rem + env(safe-area-inset-bottom));">
-        <div class="flex items-start gap-3">
-            <img src="icons/icon-192.png" alt="" width="40" height="40" class="w-10 h-10 rounded-xl shrink-0">
-            <div class="flex-1 min-w-0">
-                <div class="font-semibold text-[#141414]">Pasang Garasiku</div>
-                <p id="installBannerText" class="text-neutral-500 mt-0.5 leading-relaxed">Buka cepat dari layar utama dan pakai tanpa internet.</p>
-                <div class="flex items-center gap-2 mt-3">
-                    <button id="installBannerBtn" onclick="promptInstall()" class="px-3 py-1.5 rounded-full bg-[#D63333] text-white font-semibold">Pasang</button>
-                    <button onclick="dismissInstallBanner()" class="px-3 py-1.5 rounded-full border border-neutral-200">Nanti</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    </dialog>
 
     <!-- TOAST VERSI BARU -->
-    <div id="updateToast" class="hidden fixed left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 rounded-2xl bg-[#141414] text-white shadow-xl px-4 py-3 text-xs flex items-center justify-between gap-3" style="bottom: calc(1rem + env(safe-area-inset-bottom));">
+    <div id="updateToast" class="above-nav hidden fixed left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 rounded-2xl bg-ink text-white shadow-xl px-4 py-3 text-xs flex items-center justify-between gap-3" style="bottom: calc(1rem + env(safe-area-inset-bottom));">
         <span>Versi baru Garasiku tersedia.</span>
-        <button onclick="applyUpdate()" class="px-3 py-1.5 rounded-full bg-[#D63333] text-white font-semibold">Muat Ulang</button>
+        <button onclick="applyUpdate()" class="px-3 py-1.5 rounded-full bg-primary text-white font-semibold">Muat Ulang</button>
     </div>
 
     <!-- JAVASCRIPT APP LOGIC -->
     <script>
         const STORAGE_KEY = 'garasiku_pwa_data';
-        const INSTALL_DISMISS_KEY = 'garasiku_install_dismissed';
-        const APP_VERSION = '1.1.0';
+
+        const APP_VERSION = '1.2.0';
         const WARN_DAYS = 30; // ambang "Segera" untuk pajak, SIM, dan servis (satu angka di semua tampilan)
+        const LEAD_DAYS = { service: 7, tax: 30, sim: 30 }; // acara kalender dibuat sekian hari sebelum jatuh tempo
         const SIM_TYPES = ['SIM A', 'SIM B1', 'SIM B2', 'SIM C', 'SIM CI', 'SIM CII', 'SIM D', 'SIM DI'];
 
         // --- HELPER TANGGAL (waktu lokal, bebas geseran zona waktu UTC) ---
@@ -847,9 +754,8 @@
         };
 
         let barChartInstance = null;
-        let donutChartInstance = null;
         let activeChartRange = '12M';
-        let currentActiveTab = 'dashboard';
+        const TABS = ['dashboard', 'service', 'pajak', 'sim'];
 
         const SAMPLE_DATA = {
             vehicles: [
@@ -913,59 +819,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             initApp();
             initPWA();
-            
-            // Outside click handler for dropdowns
-            document.addEventListener('click', (e) => {
-                const pencatatanContainer = document.getElementById('pencatatanDropdownContainer');
-                const pencatatanMenu = document.getElementById('pencatatanMenu');
-                if (pencatatanContainer && !pencatatanContainer.contains(e.target)) {
-                    pencatatanMenu?.classList.add('hidden');
-                }
-                const mobileMenu = document.getElementById('pencatatanMenuMobile');
-                const mobileBtn = document.getElementById('tab-pencatatan-mobile');
-                if (mobileMenu && !mobileMenu.contains(e.target) && !mobileBtn?.contains(e.target)) {
-                    mobileMenu?.classList.add('hidden');
-                }
-            });
-
-            window.addEventListener('resize', updateNavGlider);
-            setTimeout(updateNavGlider, 50);
-            window.addEventListener('load', updateNavGlider);
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNavGlider);
+            document.getElementById('footYear').textContent = new Date().getFullYear();
         });
-
-        function updateNavGlider() {
-            const container = document.getElementById('navPillContainer');
-            const glider = document.getElementById('navGlider');
-            if (!container || !glider) return;
-
-            const isPencatatan = ['vehicles', 'service', 'pajak', 'sim'].includes(currentActiveTab);
-            const activeId = isPencatatan ? 'tab-pencatatan' : 'tab-dashboard';
-            const activeBtn = document.getElementById(activeId);
-
-            if (activeBtn) {
-                const containerRect = container.getBoundingClientRect();
-                const btnRect = activeBtn.getBoundingClientRect();
-
-                glider.style.width = `${btnRect.width}px`;
-                glider.style.left = `${btnRect.left - containerRect.left}px`;
-            }
-
-            const dashBtn = document.getElementById('tab-dashboard');
-            const pencatatanBtn = document.getElementById('tab-pencatatan');
-
-            if (isPencatatan) {
-                pencatatanBtn?.classList.remove('text-neutral-600');
-                pencatatanBtn?.classList.add('text-white');
-                dashBtn?.classList.remove('text-white');
-                dashBtn?.classList.add('text-neutral-600');
-            } else {
-                dashBtn?.classList.remove('text-neutral-600');
-                dashBtn?.classList.add('text-white');
-                pencatatanBtn?.classList.remove('text-white');
-                pencatatanBtn?.classList.add('text-neutral-600');
-            }
-        }
 
         function initApp() {
             let raw = null;
@@ -976,18 +831,14 @@
                 } catch (e) {
                     // Simpan salinan data rusak agar tidak hilang diam-diam
                     try { localStorage.setItem(STORAGE_KEY + '_corrupt', raw); } catch (_) {}
-                    appData = sanitizeData(SAMPLE_DATA);
                 }
-            } else {
-                appData = sanitizeData(SAMPLE_DATA);
-                saveToStorage();
             }
             populateDropdowns();
             renderAll();
 
-            // Pintasan aplikasi: ?tab=service | pajak | sim | vehicles
+            // Pintasan aplikasi: ?tab=service | pajak | sim
             const tab = new URLSearchParams(location.search).get('tab');
-            if (['dashboard', 'vehicles', 'service', 'pajak', 'sim'].includes(tab)) switchTab(tab);
+            switchTab(TABS.includes(tab) ? tab : 'dashboard');
         }
 
         function saveToStorage() {
@@ -1007,74 +858,20 @@
             closeSettingsModal();
         }
 
-        function togglePencatatanDropdown() {
-            const menu = document.getElementById('pencatatanMenu');
-            if (menu) menu.classList.toggle('hidden');
-        }
-
-        function toggleMobilePencatatanDropdown() {
-            const menu = document.getElementById('pencatatanMenuMobile');
-            if (menu) menu.classList.toggle('hidden');
-        }
-
-        function selectPencatatanSubTab(tabName) {
-            document.getElementById('pencatatanMenu')?.classList.add('hidden');
-            document.getElementById('pencatatanMenuMobile')?.classList.add('hidden');
-            switchTab(tabName);
-        }
-
         function switchTab(tabName) {
-            currentActiveTab = tabName;
-            const tabs = ['dashboard', 'vehicles', 'service', 'pajak', 'sim'];
-            const pencatatanSubtabs = ['vehicles', 'service', 'pajak', 'sim'];
-
-            tabs.forEach(t => {
-                const sec = document.getElementById(`sec-${t}`);
-                if (sec) {
-                    if (t === tabName) sec.classList.remove('hidden');
-                    else sec.classList.add('hidden');
-                }
+            TABS.forEach(t => {
+                document.getElementById(`sec-${t}`).classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) btn.setAttribute('aria-current', 'page');
+                else btn.removeAttribute('aria-current');
             });
-
-            const pencatatanLabel = document.getElementById('pencatatanLabel');
-            const pencatatanLabelMobile = document.getElementById('pencatatanLabelMobile');
-            const dashBtnMobile = document.getElementById('tab-dashboard-mobile');
-            const pencatatanBtnMobile = document.getElementById('tab-pencatatan-mobile');
-
-            const isPencatatan = pencatatanSubtabs.includes(tabName);
-
-            if (tabName === 'dashboard') {
-                if (pencatatanLabel) pencatatanLabel.innerText = 'Pencatatan';
-                if (pencatatanLabelMobile) pencatatanLabelMobile.innerText = 'Pencatatan';
-                if (dashBtnMobile) {
-                    dashBtnMobile.className = "mnav-btn mnav-on";
-                }
-                if (pencatatanBtnMobile) {
-                    pencatatanBtnMobile.className = "mnav-btn mnav-off inline-flex items-center space-x-1";
-                }
-            } else if (isPencatatan) {
-                const names = { vehicles: 'Kendaraan', service: 'Servis', pajak: 'Pajak', sim: 'SIM' };
-                if (pencatatanLabel) pencatatanLabel.innerText = `Pencatatan (${names[tabName]})`;
-                if (pencatatanLabelMobile) pencatatanLabelMobile.innerText = names[tabName];
-                if (dashBtnMobile) {
-                    dashBtnMobile.className = "mnav-btn mnav-off";
-                }
-                if (pencatatanBtnMobile) {
-                    pencatatanBtnMobile.className = "mnav-btn mnav-on inline-flex items-center space-x-1";
-                }
-            }
-
-            updateNavGlider();
-
-            if (tabName === 'dashboard') {
-                renderDashboardCharts();
-                filterDashboardTable();
-            }
+            window.scrollTo(0, 0);
+            if (tabName === 'dashboard') renderDashboardCharts();
         }
 
         function renderAll() {
             populateDropdowns();
-            renderVehicles();
+            renderGarage();
             renderServiceLogs();
             renderTaxRecords();
             renderSimRecords();
@@ -1114,100 +911,13 @@
 
         // --- DASHBOARD CHARTS & SUMMARY STATS ---
         function renderDashboardCharts() {
-            // Stat 1: Total Kendaraan
-            const totalVeh = appData.vehicles.length;
-            const r2Count = appData.vehicles.filter(v => v.type === 'Roda 2').length;
-            const r4Count = appData.vehicles.filter(v => v.type === 'Roda 4').length;
-            document.getElementById('statTotalVehicles').innerText = totalVeh;
-            document.getElementById('statVehicleSub').innerText = `${r2Count} Roda 2 • ${r4Count} Roda 4`;
-
-            // Calculate status breakdown across Tax, SIM & Service Next
-            let amanCount = 0;
-            let warningCount = 0;
-            let terlewatCount = 0;
-
-            const checkStatus = (dateStr) => {
-                if (!dateStr) return 'NONE';
-                const diff = getDaysDifference(dateStr);
-                if (diff < 0) return 'TERLEWAT';
-                if (diff <= WARN_DAYS) return 'SEGERA';
-                return 'AMAN';
-            };
-
-            appData.taxRecords.forEach(t => {
-                const st = checkStatus(t.dueDate);
-                if (st === 'AMAN') amanCount++;
-                else if (st === 'SEGERA') warningCount++;
-                else if (st === 'TERLEWAT') terlewatCount++;
-            });
-
-            appData.simRecords.forEach(s => {
-                const st = checkStatus(s.expiryDate);
-                if (st === 'AMAN') amanCount++;
-                else if (st === 'SEGERA') warningCount++;
-                else if (st === 'TERLEWAT') terlewatCount++;
-            });
-
-            Object.values(getLatestServiceByVehicle()).forEach(s => {
-                const st = checkStatus(s.nextDate);
-                if (st === 'AMAN') amanCount++;
-                else if (st === 'SEGERA') warningCount++;
-                else if (st === 'TERLEWAT') terlewatCount++;
-            });
-
-            document.getElementById('statAmanCount').innerText = amanCount;
-            document.getElementById('statWarningCount').innerText = warningCount + terlewatCount;
-            document.getElementById('statWarningSub').innerText = terlewatCount > 0 ? `${terlewatCount} terlewat, ${warningCount} < 30 hr` : `jadwal < 30 hari lagi`;
-
-            // Stat 4: Yearly Service Cost (Current Calendar Year)
             const currentYear = new Date().getFullYear();
             const yearlyTotal = appData.serviceLogs
                 .filter(log => log.date && Number(String(log.date).slice(0, 4)) === currentYear)
                 .reduce((sum, log) => sum + (Number(log.cost) || 0), 0);
             document.getElementById('statYearlyCost').innerText = formatRupiah(yearlyTotal);
 
-            // Donut Chart Setup
-            const donutTotal = amanCount + warningCount + terlewatCount;
-            document.getElementById('donutTotalCount').innerText = donutTotal;
-            document.getElementById('donutAman').innerText = amanCount;
-            document.getElementById('donutSegera').innerText = warningCount;
-            document.getElementById('donutTerlewat').innerText = terlewatCount;
-
-            renderDonutChart(amanCount, warningCount, terlewatCount);
             renderServiceChart();
-        }
-
-        function renderDonutChart(aman, segera, terlewat) {
-            const ctx = document.getElementById('donutChart');
-            if (!ctx) return;
-
-            if (donutChartInstance) donutChartInstance.destroy();
-
-            const dataValues = (aman === 0 && segera === 0 && terlewat === 0) ? [1] : [aman, segera, terlewat];
-            const colors = (aman === 0 && segera === 0 && terlewat === 0) ? ['#e5e5e5'] : ['#10b981', '#f59e0b', '#dc2626'];
-
-            donutChartInstance = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Aman', 'Segera', 'Terlewat'],
-                    datasets: [{
-                        data: dataValues,
-                        backgroundColor: colors,
-                        borderWidth: 2,
-                        borderColor: '#ffffff',
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '75%',
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: { enabled: (aman + segera + terlewat) > 0 }
-                    }
-                }
-            });
         }
 
         function renderServiceChart() {
@@ -1251,13 +961,8 @@
 
             if (barChartInstance) barChartInstance.destroy();
 
-            const textColor = '#666666';
-            const gridColor = '#e5e5e5';
-
-            const canvasCtx = ctx.getContext('2d');
-            const gradient = canvasCtx.createLinearGradient(0, 0, 0, 200);
-            gradient.addColorStop(0, 'rgba(214, 51, 51, 0.35)');
-            gradient.addColorStop(1, 'rgba(214, 51, 51, 0.0)');
+            const textColor = '#525252';
+            const gridColor = '#E5E5E5';
 
             barChartInstance = new Chart(ctx, {
                 type: 'line',
@@ -1266,15 +971,15 @@
                     datasets: [{
                         label: `Biaya Servis`,
                         data: values,
-                        borderColor: '#D63333',
+                        borderColor: '#111111',
                         borderWidth: 2.5,
-                        backgroundColor: gradient,
+                        backgroundColor: 'rgba(17, 17, 17, 0.06)',
                         fill: true,
-                        tension: 0.4,
-                        pointBackgroundColor: '#D63333',
+                        cubicInterpolationMode: 'monotone',
+                        pointBackgroundColor: '#111111',
                         pointBorderColor: '#ffffff',
                         pointBorderWidth: 2,
-                        pointRadius: monthsCount > 12 ? 3 : 4,
+                        pointRadius: 4,
                         pointHoverRadius: 6
                     }]
                 },
@@ -1285,9 +990,9 @@
                         legend: { display: false },
                         tooltip: {
                             backgroundColor: '#ffffff',
-                            titleColor: '#141414',
-                            bodyColor: '#D63333',
-                            borderColor: '#e5e5e5',
+                            titleColor: '#111111',
+                            bodyColor: '#111111',
+                            borderColor: '#E5E5E5',
                             borderWidth: 1,
                             padding: 10,
                             displayColors: false,
@@ -1299,13 +1004,13 @@
                     scales: {
                         x: {
                             grid: { display: false },
-                            ticks: { color: textColor, font: { size: 10, family: 'Open Sans' } }
+                            ticks: { color: textColor, font: { size: 12, family: 'Google Sans' } }
                         },
                         y: {
                             grid: { color: gridColor },
                             ticks: {
                                 color: textColor,
-                                font: { size: 10, family: 'JetBrains Mono' },
+                                font: { size: 12, family: 'Google Sans' },
                                 callback: (v) => v >= 1000000 ? `${v/1000000}JT` : (v >= 1000 ? `${v/1000}K` : v)
                             }
                         }
@@ -1314,82 +1019,92 @@
             });
         }
 
+        function getStatus(diff) {
+            if (diff < 0) return 'TERLEWAT';
+            return diff <= WARN_DAYS ? 'SEGERA' : 'AMAN';
+        }
+
+        function statusPill(status, text) {
+            const dot = { TERLEWAT: 'bg-late', SEGERA: 'bg-ink' }[status] || 'bg-neutral-400';
+            return `<span class="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap ${status === 'TERLEWAT' ? 'text-late' : status === 'SEGERA' ? 'text-ink' : 'text-neutral-600'}"><span class="w-2 h-2 rounded-full ${dot}"></span>${text}</span>`;
+        }
+
+        function daysText(diff) {
+            if (diff < 0) return `Terlewat ${Math.abs(diff)} hari`;
+            return diff === 0 ? 'Hari ini' : `${diff} hari lagi`;
+        }
+
+        // Satu sumber untuk kartu tindakan, kartu kendaraan, dan tabel jadwal
+        function getReminders() {
+            const items = [];
+            const add = (item) => {
+                const diff = getDaysDifference(item.dueDate);
+                items.push({ ...item, diff, status: getStatus(diff) });
+            };
+
+            appData.taxRecords.filter(t => t.dueDate).forEach(t => {
+                const veh = appData.vehicles.find(v => v.id === t.vehicleId);
+                add({
+                    kind: 'tax', refId: t.vehicleId,
+                    kategori: 'Pajak PKB',
+                    title: veh ? veh.model : 'Kendaraan Dihapus',
+                    detail: `Plat: ${veh?.plate||'-'} • Estimasi: ${formatRupiah(t.amount)}`,
+                    startDate: t.lastDate,
+                    dueDate: t.dueDate,
+                    gcalUrl: generateGoogleCalendarUrl(`Bayar Pajak: ${veh?.model || 'kendaraan'}`, `Estimasi PKB: ${formatRupiah(t.amount)}`, t.dueDate, LEAD_DAYS.tax)
+                });
+            });
+
+            appData.simRecords.filter(s => s.expiryDate).forEach(s => {
+                add({
+                    kind: 'sim', refId: s.id,
+                    kategori: 'Perpanjangan SIM',
+                    title: `${s.type} (${s.owner||'Pemilik'})`,
+                    detail: `Terbit: ${formatIndoDate(s.issueDate)}`,
+                    startDate: s.issueDate,
+                    dueDate: s.expiryDate,
+                    gcalUrl: generateGoogleCalendarUrl(`Perpanjang ${s.type}`, `Perpanjangan SIM untuk ${s.owner||'-'}`, s.expiryDate, LEAD_DAYS.sim)
+                });
+            });
+
+            Object.values(getLatestServiceByVehicle()).filter(s => s.nextDate).forEach(s => {
+                const veh = appData.vehicles.find(v => v.id === s.vehicleId);
+                const summary = serviceSummary(s);
+                add({
+                    kind: 'service', refId: s.vehicleId, logId: s.id,
+                    kategori: 'Servis',
+                    title: veh ? veh.model : 'Kendaraan Dihapus',
+                    detail: `Servis: ${formatIndoDate(s.date)} • ${summary}`,
+                    startDate: s.date,
+                    dueDate: s.nextDate,
+                    nextOdometer: s.nextOdometer,
+                    gcalUrl: generateGoogleCalendarUrl(`Servis: ${veh ? veh.model : ''}`, `Servis terakhir: ${formatIndoDate(s.date)}\n${summary}`, s.nextDate, LEAD_DAYS.service)
+                });
+            });
+
+            return items.sort((a, b) => a.diff - b.diff);
+        }
+
+        function serviceSummary(log) {
+            return [...getServiceItems(log, 'task'), ...getServiceItems(log, 'part')].map(i => i.name)
+                .concat(log.location || []).join(' • ') || '-';
+        }
+
         function filterDashboardTable() {
             const search = (document.getElementById('dashSearch')?.value || '').toLowerCase();
             const statusFilter = document.getElementById('dashStatusFilter')?.value || 'ALL';
             const tbody = document.getElementById('dashTableBody');
 
-            let items = [];
-
-            // Add Pajak items
-            appData.taxRecords.forEach(t => {
-                const veh = appData.vehicles.find(v => v.id === t.vehicleId);
-                const diff = getDaysDifference(t.dueDate);
-                let status = 'AMAN';
-                if (diff < 0) status = 'TERLEWAT';
-                else if (diff <= WARN_DAYS) status = 'SEGERA';
-
-                items.push({
-                    kategori: 'Pajak PKB',
-                    title: veh ? veh.model : 'Kendaraan Dihapus',
-                    detail: `Plat: ${veh?.plate||'-'} • Estimasi: ${formatRupiah(t.amount)}`,
-                    status: status,
-                    dueDate: t.dueDate,
-                    diff: diff,
-                    gcalUrl: generateGoogleCalendarUrl(`Bayar Pajak: ${veh?.model}`, `Estimasi PKB: ${formatRupiah(t.amount)}`, t.dueDate)
-                });
-            });
-
-            // Add SIM items
-            appData.simRecords.forEach(s => {
-                const diff = getDaysDifference(s.expiryDate);
-                let status = 'AMAN';
-                if (diff < 0) status = 'TERLEWAT';
-                else if (diff <= WARN_DAYS) status = 'SEGERA';
-
-                items.push({
-                    kategori: 'Perpanjangan SIM',
-                    title: `${s.type} (${s.owner||'Pemilik'})`,
-                    detail: `Terbit: ${formatIndoDate(s.issueDate)}`,
-                    status: status,
-                    dueDate: s.expiryDate,
-                    diff: diff,
-                    gcalUrl: generateGoogleCalendarUrl(`Perpanjang ${s.type}`, `Perpanjangan SIM untuk ${s.owner||'-'}`, s.expiryDate)
-                });
-            });
-
-            // Add Servis items (jadwal berikutnya + riwayat servis)
-            const latestServiceByVehicle = getLatestServiceByVehicle();
-
-            appData.serviceLogs.forEach(s => {
-                const veh = appData.vehicles.find(v => v.id === s.vehicleId);
-                const isLatest = latestServiceByVehicle[s.vehicleId]?.id === s.id;
-                const diff = getDaysDifference(s.nextDate);
-
-                let status = 'AMAN';
-                if (!isLatest) status = 'RIWAYAT';
-                else if (diff < 0) status = 'TERLEWAT';
-                else if (diff <= WARN_DAYS) status = 'SEGERA';
-
-                const taskSummary = getServiceItems(s, 'task').map(item => item.name).join(', ') || s.task || '-';
-                const partSummary = getServiceItems(s, 'part').map(item => item.name).join(', ') || s.parts || '';
-                const detailParts = [];
-                if (status !== 'RIWAYAT') detailParts.push(`Servis: ${formatIndoDate(s.date)}`);
-                detailParts.push(taskSummary);
-                if (partSummary) detailParts.push(partSummary);
-                if (s.location) detailParts.push(s.location);
-
-                items.push({
-                    kategori: 'Servis',
-                    title: veh ? veh.model : 'Kendaraan Dihapus',
-                    detail: detailParts.join(' • '),
-                    status: status,
-                    dueDate: s.nextDate,
-                    historyDate: s.date,
-                    diff: diff,
-                    gcalUrl: generateGoogleCalendarUrl(`Servis: ${veh ? veh.model : ''}`, `Servis terakhir: ${formatIndoDate(s.date)}\nPekerjaan: ${taskSummary}${partSummary ? '\nSuku cadang: ' + partSummary : ''}`, s.nextDate)
-                });
-            });
+            const reminders = getReminders();
+            const activeLogs = new Set(reminders.map(r => r.logId));
+            let items = reminders.concat(appData.serviceLogs.filter(s => !activeLogs.has(s.id)).map(s => ({
+                kategori: 'Servis',
+                title: appData.vehicles.find(v => v.id === s.vehicleId)?.model || 'Kendaraan Dihapus',
+                detail: serviceSummary(s),
+                status: 'RIWAYAT',
+                dueDate: s.nextDate,
+                historyDate: s.date
+            })));
 
             // Filter
             if (search) {
@@ -1409,39 +1124,30 @@
             });
 
             if (items.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-neutral-400">Tidak ada jadwal atau data pengingat.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-neutral-600">Tidak ada jadwal atau data pengingat.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = items.map(item => {
-                let statusBadge = '';
-                if (item.status === 'TERLEWAT') {
-                    statusBadge = `<span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap bg-red-100 text-red-800"><span class="w-1.5 h-1.5 rounded-full bg-red-600"></span><span>Terlewat (${Math.abs(item.diff)} hr)</span></span>`;
-                } else if (item.status === 'SEGERA') {
-                    statusBadge = `<span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap bg-amber-100 text-amber-900"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Segera (${item.diff} hr)</span></span>`;
-                } else if (item.status === 'RIWAYAT') {
-                    statusBadge = `<span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap bg-neutral-100 text-neutral-600"><span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span><span>Riwayat</span></span>`;
-                } else {
-                    statusBadge = `<span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap bg-emerald-100 text-emerald-800"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Aman (${item.diff} hr)</span></span>`;
-                }
+                const statusBadge = statusPill(item.status, item.status === 'RIWAYAT' ? 'Riwayat' : daysText(item.diff));
 
                 const dateCell = item.status === 'RIWAYAT'
-                    ? `<div class="font-mono font-semibold">${formatIndoDate(item.historyDate)}</div><div class="text-[9px] text-neutral-400">Tgl servis</div>`
-                    : `<div class="font-mono font-semibold">${formatIndoDate(item.dueDate)}</div>`;
+                    ? `<div class="tabular-nums font-semibold">${formatIndoDate(item.historyDate)}</div><div class="text-xs text-neutral-600">Tgl servis</div>`
+                    : `<div class="tabular-nums font-semibold">${formatIndoDate(item.dueDate)}</div>`;
 
                 return `
                     <tr class="hover:bg-neutral-50 transition">
-                        <td class="py-3 px-4 align-top font-mono text-[11px] font-bold text-neutral-500 whitespace-nowrap">${item.kategori}</td>
-                        <td class="py-3 px-4 align-top font-semibold text-[#141414]">${esc(item.title)}</td>
+                        <td class="py-3 px-4 align-top tabular-nums text-xs font-bold text-neutral-600 whitespace-nowrap">${item.kategori}</td>
+                        <td class="py-3 px-4 align-top font-semibold text-ink">${esc(item.title)}</td>
                         <td class="py-3 px-4 align-top">
-                            <div class="text-neutral-500 min-w-[200px] max-w-[420px] whitespace-normal break-words leading-relaxed">${esc(item.detail)}</div>
+                            <div class="text-neutral-600 min-w-[200px] max-w-[420px] whitespace-normal break-words leading-relaxed">${esc(item.detail)}</div>
                         </td>
                         <td class="py-3 px-4 align-top whitespace-nowrap">${statusBadge}</td>
                         <td class="py-3 px-4 align-top whitespace-nowrap">${dateCell}</td>
                         <td class="py-3 px-4 text-center">
                             ${item.status === 'RIWAYAT' ? '<span class="text-neutral-300">—</span>' : `
-                            <a href="${item.gcalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 px-3 py-1 rounded-full border border-neutral-200 text-[11px] font-medium hover:bg-neutral-100 transition">
-                                <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#D63333]"></i>
+                            <a href="${item.gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-link inline-flex items-center space-x-1 px-3 py-1 rounded-full border border-neutral-200 text-xs font-medium hover:bg-neutral-200 transition">
+                                <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-ink"></i>
                                 <span>+GCal</span>
                             </a>`}
                         </td>
@@ -1451,60 +1157,118 @@
             lucide.createIcons();
         }
 
-        // --- VEHICLES TAB ---
-        function renderVehicles() {
-            const grid = document.getElementById('vehiclesGrid');
-            if (appData.vehicles.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-12 text-center border border-dashed border-neutral-300 rounded-2xl">
-                        <i data-lucide="car" class="w-8 h-8 mx-auto text-neutral-400 mb-2"></i>
-                        <p class="text-xs text-neutral-500">Belum ada kendaraan yang terdaftar.</p>
-                        <button onclick="openVehicleModal()" class="mt-3 px-4 py-1.5 text-xs font-semibold rounded-full bg-[#D63333] text-white">Tambah Kendaraan Pertama</button>
+        // --- GARASI (BERANDA) ---
+        // Tombol "selesai" membuka formulir yang sudah ada untuk mencatat periode baru
+        const DONE_ACTIONS = {
+            service: id => ['Catat servis', `openServiceModal(null, '${id}')`],
+            tax: id => ['Sudah dibayar', `openTaxModal('${id}', true)`],
+            sim: id => ['Sudah diperpanjang', `openSimModal('${id}', true)`]
+        };
+
+        function renderActionRow(r, i) {
+            const [label, action] = DONE_ACTIONS[r.kind](r.refId);
+            return `
+                <li class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-base font-semibold break-words">${esc(r.title)}</div>
+                        <div class="text-sm text-neutral-600">${r.kategori} • <strong class="${r.status === 'TERLEWAT' ? 'text-late' : 'text-ink'}">${daysText(r.diff)}</strong></div>
                     </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button onclick="closeNotifModal(); ${action}" class="px-4 py-2 rounded-full text-sm font-semibold transition ${i === 0 ? 'bg-primary hover:bg-primary-dark text-white' : 'border border-neutral-300 hover:bg-neutral-200'}">${label}</button>
+                        <a href="${r.gcalUrl}" target="_blank" rel="noopener noreferrer" aria-label="Tambah ke Google Calendar: ${r.kategori} ${esc(r.title)}" title="Tambah ke Google Calendar" class="btn-link inline-flex items-center justify-center p-2.5 rounded-full border border-neutral-300 hover:bg-neutral-200 transition">
+                            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </li>`;
+        }
 
-            grid.innerHTML = appData.vehicles.map(v => {
-                const logsCount = appData.serviceLogs.filter(s => s.vehicleId === v.id).length;
-                const taxRec = appData.taxRecords.find(t => t.vehicleId === v.id);
-
-                return `
-                    <div class="p-5 rounded-2xl border border-neutral-200/80 bg-white shadow-sm flex flex-col justify-between space-y-4">
-                        <div>
-                            <div class="flex items-start justify-between">
-                                <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600">
-                                    ${esc(v.label)}
-                                </span>
-                                <span class="text-xs font-semibold font-mono border border-neutral-200 px-2.5 py-0.5 rounded-full">
-                                    ${esc(v.type)}
-                                </span>
-                            </div>
-                            <h3 class="text-base font-semibold text-[#141414] mt-3">${esc(v.model)}</h3>
-                            <p class="text-xs font-mono text-neutral-500">${esc(v.plate || 'No Plat -')}</p>
-                        </div>
-
-                        <div class="pt-3 border-t border-neutral-100 text-xs space-y-1.5">
-                            <div class="flex justify-between text-neutral-500">
-                                <span>Total Riwayat Servis:</span>
-                                <span class="font-mono font-bold text-[#141414]">${logsCount} catatan</span>
-                            </div>
-                            <div class="flex justify-between text-neutral-500">
-                                <span>Pajak Jatuh Tempo:</span>
-                                <span class="font-mono font-bold ${taxRec ? 'text-[#141414] ' : 'text-neutral-400'}">
-                                    ${taxRec ? formatIndoDate(taxRec.dueDate) : 'Belum diatur'}
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="flex justify-end space-x-2 pt-2 border-t border-neutral-100">
-                            <button onclick="editVehicle('${v.id}')" class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-600"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
-                            <button onclick="deleteVehicle('${v.id}')" class="p-1.5 rounded-lg hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        // Speedometer: 41 garis sepanjang 270 derajat; yang menyala = porsi masa berlaku yang sudah terpakai
+        function renderGauge(label, r, emptyAction) {
+            const total = r ? parseISODate(r.dueDate) - parseISODate(r.startDate) : 0;
+            const used = !r ? -1 : r.diff < 0 || !(total > 0) ? 100 : Math.min(100, Math.max(0, 100 - r.diff * 864e5 / total * 100));
+            const late = r?.status === 'TERLEWAT';
+            const ticks = Array.from({ length: 41 }, (_, i) => `<line x1="60" y1="4" x2="60" y2="${i % 10 ? 12 : 17}" transform="rotate(${-135 + i * 6.75} 60 60)" class="${i * 2.5 <= used ? (late ? 'stroke-late' : 'stroke-current') : 'stroke-current opacity-20'}"/>`).join('');
+            return `
+                <div class="text-center min-w-0">
+                    <div class="relative w-full max-w-[168px] mx-auto">
+                        <svg viewBox="0 0 120 120" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">${ticks}</svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            ${r ? `<span class="display text-4xl sm:text-5xl tabular-nums">${Math.abs(r.diff)}</span>
+                            <span class="text-xs mt-1 ${late ? 'text-late font-semibold' : ''}">${late ? 'hari lewat' : r.diff === 0 ? 'hari ini' : 'hari lagi'}</span>`
+                            : `<button onclick="${emptyAction}" aria-label="Atur jadwal ${label}" class="px-4 py-2 rounded-full bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition">Atur</button>`}
                         </div>
                     </div>
-                `;
-            }).join('');
+                    <div class="text-sm font-semibold break-words">${label}</div>
+                    <div class="text-xs opacity-75">${r ? formatIndoDate(r.dueDate) : 'Belum diatur'}${r?.nextOdometer ? `<br>atau ${Number(r.nextOdometer).toLocaleString('id-ID')} KM` : ''}</div>
+                </div>`;
+        }
+
+        // Lonceng, running text, dan isi panel notifikasi
+        function renderNotifications(urgent, next) {
+            const count = document.getElementById('notifCount');
+            count.textContent = urgent.length;
+            count.classList.toggle('hidden', !urgent.length);
+            document.getElementById('notifBtn').setAttribute('aria-label', urgent.length ? `Notifikasi: ${urgent.length} hal perlu diurus` : 'Notifikasi');
+
+            const ticker = document.getElementById('ticker');
+            const text = urgent.map(r => `<span class="inline-block"><i></i>${r.kategori} ${esc(r.title)}: ${daysText(r.diff).toLowerCase()}</span>`).join('');
+            const speed = `style="animation-duration:${6 + urgent.length * 8}s"`;
+            ticker.classList.toggle('hidden', !urgent.length);
+            ticker.innerHTML = `<span ${speed}>${text}</span><span ${speed} aria-hidden="true">${text}</span>`;
+
+            document.getElementById('notifList').innerHTML = urgent.length
+                ? `<ul class="divide-y divide-neutral-200">${urgent.map(renderActionRow).join('')}</ul>`
+                : `<p class="px-5 py-8 text-sm text-neutral-600 text-center">Tidak ada yang perlu diurus.${next ? `<br>Berikutnya: ${next.kategori}, ${esc(next.title)}, ${daysText(next.diff)}.` : ''}</p>`;
+        }
+
+        function renderGarage() {
+            const reminders = getReminders();
+            const isEmpty = !appData.vehicles.length && !appData.simRecords.length;
+            const urgent = reminders.filter(r => r.status !== 'AMAN');
+            const next = reminders[0];
+            document.getElementById('historyArea').classList.toggle('hidden', isEmpty);
+
+            renderNotifications(urgent, next);
+
+            const [title, accent, sub] = isEmpty ? ['Garasi masih', 'kosong', 'Tambahkan kendaraan atau SIM. Kami bantu ingatkan servis, pajak, dan masa berlakunya.']
+                : ['Garasi', 'Saya', `${appData.vehicles.length} kendaraan / ${appData.simRecords.length} SIM`];
+            document.getElementById('actionPanel').innerHTML = `
+                <div class="pt-6 sm:pt-10 pb-2">
+                    <h2 class="hero-title text-ink">${title} <span class="text-late">${accent}.</span></h2>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mt-6">
+                        <p class="text-lg text-neutral-600 max-w-md">${sub}</p>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button onclick="openVehicleModal()" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Kendaraan</span></button>
+                            <button onclick="openSimModal()" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full border border-ink bg-white hover:bg-neutral-200 text-sm font-semibold transition"><i data-lucide="plus" class="w-4 h-4"></i><span>SIM</span></button>
+                        </div>
+                    </div>
+                </div>`;
+
+            const find = (kind, id) => reminders.find(r => r.kind === kind && r.refId === id);
+            document.getElementById('vehiclesGrid').innerHTML = appData.vehicles.map(v => `
+                <article class="p-5 sm:p-8 rounded-[28px] bg-surface flex flex-col">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <h3 class="text-2xl sm:text-3xl text-ink break-words">${esc(v.model)}</h3>
+                            <p class="text-sm text-neutral-600 mt-1.5">${esc(v.label)} • ${esc(v.type)}</p>
+                        </div>
+                        <span class="plate uppercase">${esc(v.plate || 'Tanpa plat')}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto pt-6">
+                        ${renderGauge('Servis', find('service', v.id), `openServiceModal(null, '${v.id}')`)}
+                        ${renderGauge('Pajak', find('tax', v.id), `openTaxModal('${v.id}')`)}
+                    </div>
+                    <div class="flex justify-end gap-1 mt-4 -mb-2 -mr-2">
+                        <button aria-label="Edit ${esc(v.model)}" title="Edit" onclick="editVehicle('${v.id}')" class="inline-flex items-center justify-center p-2 rounded-lg hover:bg-neutral-200 text-neutral-600"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+                        <button aria-label="Hapus ${esc(v.model)}" title="Hapus" onclick="deleteVehicle('${v.id}')" class="inline-flex items-center justify-center p-2 rounded-lg hover:bg-neutral-200 text-neutral-600 hover:text-late"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                </article>`).join('') + (!appData.simRecords.length ? '' : `
+                <article class="card-dark p-5 sm:p-8 rounded-[28px] bg-ink text-white md:odd:col-span-2">
+                    <h3 class="text-2xl sm:text-3xl">Surat Izin Mengemudi</h3>
+                    <div class="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-4 mt-6">
+                        ${appData.simRecords.map(s => renderGauge(esc([s.type, s.owner].filter(Boolean).join(' • ')), find('sim', s.id), `openSimModal('${s.id}')`)).join('')}
+                    </div>
+                </article>`);
             lucide.createIcons();
         }
 
@@ -1525,10 +1289,10 @@
             } else {
                 document.getElementById('vehLabel').value = `Kendaraan ${appData.vehicles.length + 1}`;
             }
-            document.getElementById('vehicleModal').classList.remove('hidden');
+            showDialog('vehicleModal');
         }
 
-        function closeVehicleModal() { document.getElementById('vehicleModal').classList.add('hidden'); }
+        function closeVehicleModal() { document.getElementById('vehicleModal').close(); }
 
         function saveVehicle(e) {
             e.preventDefault();
@@ -1584,18 +1348,18 @@
 
             const itemRow = (item) => `
                 <div class="flex items-baseline justify-between gap-4">
-                    <span class="text-[#141414]">${esc(item.name)}</span>
-                    <span class="font-mono text-[10px] text-neutral-500 whitespace-nowrap">${item.cost === null ? '-' : formatRupiah(item.cost)}</span>
+                    <span class="text-ink">${esc(item.name)}</span>
+                    <span class="tabular-nums text-xs text-neutral-600 whitespace-nowrap">${item.cost === null ? '-' : formatRupiah(item.cost)}</span>
                 </div>`;
 
             const section = (title, items) => items.length ? `
                 <div>
-                    <div class="text-[9px] font-bold uppercase tracking-wider text-neutral-400 mb-1">${title}</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">${title}</div>
                     <div class="space-y-0.5">${items.map(itemRow).join('')}</div>
                 </div>` : '';
 
             const html = section('Jenis Pekerjaan', taskItems) + section('Suku Cadang', partItems);
-            return `<div class="space-y-2 min-w-[210px] max-w-[320px]">${html || '<span class="text-neutral-400">-</span>'}</div>`;
+            return `<div class="space-y-2 min-w-[210px] max-w-[320px]">${html || '<span class="text-neutral-600">-</span>'}</div>`;
         }
 
         function renderServiceLogs() {
@@ -1609,38 +1373,39 @@
             document.getElementById('serviceLogCount').innerText = `Total: ${filtered.length} Catatan`;
 
             if (filtered.length === 0) {
-                tableBody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-neutral-400">Belum ada riwayat servis.</td></tr>`;
+                tableBody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-neutral-600">Belum ada riwayat servis.</td></tr>`;
                 return;
             }
 
+            const latest = getLatestServiceByVehicle();
             tableBody.innerHTML = filtered.map(s => {
                 const veh = appData.vehicles.find(v => v.id === s.vehicleId);
-                const gcalUrl = generateGoogleCalendarUrl(`Servis: ${veh ? veh.model : ''}`, `Bengkel: ${s.location||'-'}\nTerakhir Odo: ${s.odometer} KM`, s.nextDate);
+                const gcalUrl = generateGoogleCalendarUrl(`Servis: ${veh ? veh.model : ''}`, `Bengkel: ${s.location||'-'}\nTerakhir Odo: ${s.odometer} KM`, s.nextDate, LEAD_DAYS.service);
 
                 return `
                     <tr class="hover:bg-neutral-50 transition">
-                        <td class="p-3.5 font-mono text-[#141414]">${formatIndoDate(s.date)}</td>
+                        <td data-label="Tanggal" class="p-3.5 tabular-nums text-ink">${formatIndoDate(s.date)}</td>
                         <td class="p-3.5">
-                            <div class="font-semibold text-[#141414]">${esc(veh ? veh.model : 'Dihapus')}</div>
-                            <div class="text-[10px] text-neutral-400 font-mono">${esc(veh ? veh.type + ' • ' + (veh.plate||'-') : '')}</div>
+                            <div class="font-semibold text-ink">${esc(veh ? veh.model : 'Dihapus')}</div>
+                            <div class="text-xs text-neutral-600 tabular-nums">${esc(veh ? veh.type + ' • ' + (veh.plate||'-') : '')}</div>
                         </td>
-                        <td class="p-3.5 font-mono">${Number(s.odometer).toLocaleString('id-ID')} KM</td>
+                        <td data-label="Odometer" class="p-3.5 tabular-nums">${Number(s.odometer).toLocaleString('id-ID')} KM</td>
                         <td class="p-3.5">
                             ${renderServiceItemsBreakdown(s)}
                         </td>
-                        <td class="p-3.5 text-neutral-500">${esc(s.location || '-')}</td>
-                        <td class="p-3.5 text-right font-mono font-semibold text-[#141414]">${formatRupiah(s.cost)}</td>
-                        <td class="p-3.5 font-mono text-neutral-600">
+                        <td data-label="Bengkel" class="p-3.5 text-neutral-600">${esc(s.location || '-')}</td>
+                        <td data-label="Biaya" class="p-3.5 text-right tabular-nums font-semibold text-ink">${formatRupiah(s.cost)}</td>
+                        <td data-label="Servis berikutnya" class="p-3.5 tabular-nums text-neutral-600">
                             <div>${formatIndoDate(s.nextDate)}</div>
-                            ${s.nextOdometer ? `<div class="text-[10px] text-neutral-400">${Number(s.nextOdometer).toLocaleString('id-ID')} KM</div>` : ''}
+                            ${s.nextOdometer ? `<div class="text-xs text-neutral-600">${Number(s.nextOdometer).toLocaleString('id-ID')} KM</div>` : ''}
                         </td>
                         <td class="p-3.5 text-center space-x-1">
-                            <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full border border-neutral-200 text-[10px] hover:bg-neutral-100">
-                                <i data-lucide="calendar-plus" class="w-3 h-3 text-[#D63333]"></i>
+                            ${latest[s.vehicleId]?.id === s.id && s.nextDate ? `<a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-link inline-flex items-center space-x-1 px-2.5 py-1 rounded-full border border-neutral-200 text-xs hover:bg-neutral-200">
+                                <i data-lucide="calendar-plus" class="w-3 h-3 text-ink"></i>
                                 <span>+GCal</span>
-                            </a>
-                            <button onclick="editServiceLog('${s.id}')" class="p-1 rounded hover:bg-neutral-100 text-neutral-600"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
-                            <button onclick="deleteServiceLog('${s.id}')" class="p-1 rounded hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </a>` : ''}
+                            <button aria-label="Edit catatan servis" title="Edit catatan servis" onclick="editServiceLog('${s.id}')" class="inline-flex items-center justify-center p-1 rounded hover:bg-neutral-200 text-neutral-600"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                            <button aria-label="Hapus catatan servis" title="Hapus catatan servis" onclick="deleteServiceLog('${s.id}')" class="inline-flex items-center justify-center p-1 rounded hover:bg-neutral-200 text-neutral-600 hover:text-late"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                         </td>
                     </tr>
                 `;
@@ -1656,12 +1421,12 @@
             const row = document.createElement('div');
             row.className = 'service-item-row flex items-start gap-2';
             row.innerHTML = `
-                <input type="text" class="srv-item-name flex-1 min-w-0 p-2 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] outline-none" placeholder="${kind === 'part' ? 'misal: Oli Mesin MPX2' : 'misal: Servis Mesin berkala'}">
+                <input type="text" aria-label="Nama item" class="srv-item-name flex-1 min-w-0 p-2 rounded-xl border border-neutral-200 bg-surface text-ink outline-none" placeholder="${kind === 'part' ? 'misal: Oli Mesin MPX2' : 'misal: Servis Mesin berkala'}">
                 <div class="relative w-32 shrink-0">
-                    <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-neutral-400 font-mono pointer-events-none">Rp</span>
-                    <input type="number" min="0" step="1" class="srv-item-cost w-full p-2 pl-7 rounded-xl border border-neutral-200 bg-[#F6F7F9] text-[#141414] font-mono outline-none" placeholder="0" oninput="updateServiceTotal()">
+                    <span class="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-neutral-600 tabular-nums pointer-events-none">Rp</span>
+                    <input type="number" min="0" step="1" aria-label="Sub biaya (Rp)" class="srv-item-cost w-full p-2 pl-7 rounded-xl border border-neutral-200 bg-surface text-ink tabular-nums outline-none" placeholder="0" oninput="updateServiceTotal()">
                 </div>
-                <button type="button" onclick="removeServiceItemRow(this)" class="mt-1.5 p-1 rounded-lg text-neutral-400 hover:text-red-600 transition" title="Hapus baris">
+                <button type="button" onclick="removeServiceItemRow(this)" class="mt-1.5 p-1 rounded-lg text-neutral-600 hover:text-late transition" title="Hapus baris" aria-label="Hapus baris">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             `;
@@ -1702,10 +1467,8 @@
             if (el) el.value = total;
         }
 
-        function openServiceModal(id = null) {
+        function openServiceModal(id = null, vehicleId = null) {
             if (appData.vehicles.length === 0) {
-                alert('Silakan tambahkan kendaraan terlebih dahulu.');
-                switchTab('vehicles');
                 openVehicleModal();
                 return;
             }
@@ -1739,6 +1502,7 @@
                     getServiceItems(log, 'part').forEach(item => addServiceItemRow('part', item.name, item.cost));
                 }
             } else {
+                if (vehicleId) document.getElementById('srvVehicleId').value = vehicleId;
                 document.getElementById('srvDate').value = todayStr;
                 autoCalcNextServiceDate();
             }
@@ -1748,10 +1512,10 @@
 
             updateServiceIntervalHint();
             updateServiceTotal();
-            document.getElementById('serviceModal').classList.remove('hidden');
+            showDialog('serviceModal');
         }
 
-        function closeServiceModal() { document.getElementById('serviceModal').classList.add('hidden'); }
+        function closeServiceModal() { document.getElementById('serviceModal').close(); }
 
         function updateServiceIntervalHint() {
             const vehicleId = document.getElementById('srvVehicleId')?.value;
@@ -1836,7 +1600,7 @@
         function renderTaxRecords() {
             const grid = document.getElementById('taxGrid');
             if (appData.vehicles.length === 0) {
-                grid.innerHTML = `<div class="col-span-full py-8 text-center text-neutral-400">Tambahkan kendaraan terlebih dahulu.</div>`;
+                grid.innerHTML = `<div class="col-span-full py-8 text-center text-neutral-600">Tambahkan kendaraan terlebih dahulu.</div>`;
                 return;
             }
 
@@ -1844,51 +1608,44 @@
                 const taxRec = appData.taxRecords.find(t => t.vehicleId === v.id);
                 const diffDays = taxRec ? getDaysDifference(taxRec.dueDate) : null;
 
-                let badgeHtml = '';
-                if (diffDays !== null) {
-                    if (diffDays < 0) badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-red-100 text-red-800">Terlewat ${Math.abs(diffDays)} Hr</span>`;
-                    else if (diffDays <= WARN_DAYS) badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-100 text-amber-900">Segera (${diffDays} Hr)</span>`;
-                    else badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-100 text-emerald-800">Sisa ${diffDays} Hr</span>`;
-                } else {
-                    badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-neutral-100 text-neutral-400">Belum Diset</span>`;
-                }
+                const badgeHtml = diffDays === null ? statusPill('', 'Belum diatur') : statusPill(getStatus(diffDays), daysText(diffDays));
 
-                const gcalUrl = taxRec ? generateGoogleCalendarUrl(`Pajak PKB: ${v.model}`, `Estimasi Pajak: ${formatRupiah(taxRec.amount||0)}`, taxRec.dueDate) : '#';
+                const gcalUrl = taxRec ? generateGoogleCalendarUrl(`Pajak PKB: ${v.model}`, `Estimasi Pajak: ${formatRupiah(taxRec.amount||0)}`, taxRec.dueDate, LEAD_DAYS.tax) : '#';
 
                 return `
-                    <div class="p-5 rounded-2xl border border-neutral-200/80 bg-white shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="p-5 rounded-[28px] bg-surface flex flex-col justify-between space-y-4">
                         <div>
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-mono text-neutral-500">${esc(v.label)}</span>
+                                <span class="text-xs tabular-nums text-neutral-600">${esc(v.label)}</span>
                                 ${badgeHtml}
                             </div>
-                            <h3 class="text-base font-semibold text-[#141414] mt-2">${esc(v.model)}</h3>
-                            <p class="text-xs font-mono text-neutral-500">${esc(v.plate || 'No Plat -')} • ${esc(v.type)}</p>
+                            <h3 class="text-2xl text-ink mt-2">${esc(v.model)}</h3>
+                            <p class="text-xs tabular-nums text-neutral-600">${esc(v.plate || 'No Plat -')} • ${esc(v.type)}</p>
                         </div>
 
-                        <div class="pt-3 border-t border-neutral-100 text-xs space-y-1.5">
-                            <div class="flex justify-between text-neutral-500">
+                        <div class="pt-3 border-t border-neutral-200 text-xs space-y-1.5">
+                            <div class="flex justify-between text-neutral-600">
                                 <span>Pajak Terakhir:</span>
-                                <span class="font-mono font-semibold text-[#141414]">${taxRec ? formatIndoDate(taxRec.lastDate) : '-'}</span>
+                                <span class="tabular-nums font-semibold text-ink">${taxRec ? formatIndoDate(taxRec.lastDate) : '-'}</span>
                             </div>
-                            <div class="flex justify-between text-neutral-500">
+                            <div class="flex justify-between text-neutral-600">
                                 <span>Jatuh Tempo (+1 Thn):</span>
-                                <span class="font-mono font-bold text-[#141414]">${taxRec ? formatIndoDate(taxRec.dueDate) : '-'}</span>
+                                <span class="tabular-nums font-bold text-ink">${taxRec ? formatIndoDate(taxRec.dueDate) : '-'}</span>
                             </div>
-                            <div class="flex justify-between text-neutral-500">
+                            <div class="flex justify-between text-neutral-600">
                                 <span>Estimasi PKB:</span>
-                                <span class="font-mono font-semibold text-[#141414]">${taxRec && taxRec.amount ? formatRupiah(taxRec.amount) : '-'}</span>
+                                <span class="tabular-nums font-semibold text-ink">${taxRec && taxRec.amount ? formatRupiah(taxRec.amount) : '-'}</span>
                             </div>
                         </div>
 
-                        <div class="pt-3 border-t border-neutral-100 flex items-center justify-between">
+                        <div class="pt-3 border-t border-neutral-200 flex items-center justify-between">
                             ${taxRec ? `
-                                <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-xs font-medium text-neutral-700 hover:underline">
-                                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#D63333]"></i>
+                                <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-link inline-flex items-center space-x-1 text-xs font-medium text-neutral-700 hover:underline">
+                                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-ink"></i>
                                     <span>Google Calendar</span>
                                 </a>
                             ` : '<span></span>'}
-                            <button onclick="openTaxModal('${v.id}')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-[#141414] text-white">
+                            <button onclick="openTaxModal('${v.id}')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-ink text-white">
                                 ${taxRec ? 'Edit Pajak' : 'Set Pajak'}
                             </button>
                         </div>
@@ -1898,8 +1655,8 @@
             lucide.createIcons();
         }
 
-        function openTaxModal(vehicleId = null) {
-            if (appData.vehicles.length === 0) return;
+        function openTaxModal(vehicleId = null, renew = false) {
+            if (appData.vehicles.length === 0) { openVehicleModal(); return; }
             document.getElementById('taxForm').reset();
             document.getElementById('taxId').value = '';
 
@@ -1909,25 +1666,41 @@
             const selectedVehId = vehSelect.value || appData.vehicles[0].id;
             const existing = appData.taxRecords.find(t => t.vehicleId === selectedVehId);
 
+            taxRenewFrom = renew && existing ? existing.dueDate : '';
+            document.getElementById('taxModalTitle').innerText = taxRenewFrom ? 'Catat Pembayaran Pajak' : 'Atur Pajak Kendaraan';
+
             if (existing) {
                 document.getElementById('taxId').value = existing.id;
                 document.getElementById('taxLastDate').value = existing.lastDate;
                 document.getElementById('taxDueDate').value = existing.dueDate;
                 document.getElementById('taxAmount').value = existing.amount || '';
+                if (taxRenewFrom) {
+                    document.getElementById('taxLastDate').value = todayISO();
+                    autoCalcTaxDueDate();
+                }
             } else {
                 const todayStr = todayISO();
                 document.getElementById('taxLastDate').value = todayStr;
                 autoCalcTaxDueDate();
             }
-            document.getElementById('taxModal').classList.remove('hidden');
+            showDialog('taxModal');
         }
 
-        function closeTaxModal() { document.getElementById('taxModal').classList.add('hidden'); }
+        function closeTaxModal() { document.getElementById('taxModal').close(); }
+
+        let taxRenewFrom = ''; // jatuh tempo lama saat mencatat pembayaran; kosong saat mengatur/mengedit
+
+        // Jatuh tempo PKB mengikuti tanggal STNK, bukan tanggal bayar: majukan per tahun dari jatuh tempo lama
+        function nextTaxDue(oldDue, paidDate) {
+            let years = 1;
+            while (addMonthsISO(oldDue, 12 * years) <= paidDate) years++;
+            return addMonthsISO(oldDue, 12 * years);
+        }
 
         function autoCalcTaxDueDate() {
             const lastVal = document.getElementById('taxLastDate').value;
             if (lastVal) {
-                document.getElementById('taxDueDate').value = addMonthsISO(lastVal, 12);
+                document.getElementById('taxDueDate').value = taxRenewFrom ? nextTaxDue(taxRenewFrom, lastVal) : addMonthsISO(lastVal, 12);
             }
         }
 
@@ -1954,9 +1727,9 @@
             if (appData.simRecords.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full py-12 text-center border border-dashed border-neutral-300 rounded-2xl">
-                        <i data-lucide="id-card" class="w-8 h-8 mx-auto text-neutral-400 mb-2"></i>
-                        <p class="text-xs text-neutral-500">Belum ada pengingat SIM.</p>
-                        <button onclick="openSimModal()" class="mt-3 px-4 py-1.5 text-xs font-semibold rounded-full bg-[#D63333] text-white">Tambah SIM Pertama</button>
+                        <i data-lucide="id-card" class="w-8 h-8 mx-auto text-neutral-600 mb-2"></i>
+                        <p class="text-xs text-neutral-600">Belum ada pengingat SIM.</p>
+                        <button onclick="openSimModal()" class="mt-3 px-4 py-1.5 text-xs font-semibold rounded-full bg-primary text-white">Tambah SIM Pertama</button>
                     </div>
                 `;
                 lucide.createIcons();
@@ -1966,42 +1739,39 @@
             grid.innerHTML = appData.simRecords.map(sim => {
                 const diffDays = getDaysDifference(sim.expiryDate);
 
-                let badgeHtml = '';
-                if (diffDays < 0) badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-red-100 text-red-800">Kadaluarsa</span>`;
-                else if (diffDays <= WARN_DAYS) badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-100 text-amber-900">${diffDays} Hr Lagi</span>`;
-                else badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-100 text-emerald-800">${diffDays} Hr Aktif</span>`;
+                const badgeHtml = statusPill(getStatus(diffDays), daysText(diffDays));
 
-                const gcalUrl = generateGoogleCalendarUrl(`Perpanjang ${sim.type} (5 Thn)`, `Perpanjangan SIM 5 tahunan untuk ${sim.owner||'-'}`, sim.expiryDate);
+                const gcalUrl = generateGoogleCalendarUrl(`Perpanjang ${sim.type} (5 Thn)`, `Perpanjangan SIM 5 tahunan untuk ${sim.owner||'-'}`, sim.expiryDate, LEAD_DAYS.sim);
 
                 return `
-                    <div class="p-5 rounded-2xl border border-neutral-200/80 bg-white shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="p-5 rounded-[28px] bg-surface flex flex-col justify-between space-y-4">
                         <div>
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#141414] text-white">${esc(sim.type)}</span>
+                                <span class="text-xs tabular-nums font-bold px-2.5 py-0.5 rounded-full bg-ink text-white">${esc(sim.type)}</span>
                                 ${badgeHtml}
                             </div>
-                            <h3 class="text-sm font-semibold text-[#141414] mt-3">${esc(sim.owner || 'Pemilik SIM')}</h3>
+                            <h3 class="text-sm font-semibold text-ink mt-3">${esc(sim.owner || 'Pemilik SIM')}</h3>
                         </div>
 
-                        <div class="pt-3 border-t border-neutral-100 text-xs space-y-1.5">
-                            <div class="flex justify-between text-neutral-500">
+                        <div class="pt-3 border-t border-neutral-200 text-xs space-y-1.5">
+                            <div class="flex justify-between text-neutral-600">
                                 <span>Terbit/Perpanjang:</span>
-                                <span class="font-mono font-semibold text-[#141414]">${formatIndoDate(sim.issueDate)}</span>
+                                <span class="tabular-nums font-semibold text-ink">${formatIndoDate(sim.issueDate)}</span>
                             </div>
-                            <div class="flex justify-between text-neutral-500">
+                            <div class="flex justify-between text-neutral-600">
                                 <span>Kadaluarsa (+5 Thn):</span>
-                                <span class="font-mono font-bold text-[#141414]">${formatIndoDate(sim.expiryDate)}</span>
+                                <span class="tabular-nums font-bold text-ink">${formatIndoDate(sim.expiryDate)}</span>
                             </div>
                         </div>
 
-                        <div class="pt-3 border-t border-neutral-100 flex items-center justify-between">
-                            <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-xs font-medium text-neutral-700 hover:underline">
-                                <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#D63333]"></i>
+                        <div class="pt-3 border-t border-neutral-200 flex items-center justify-between">
+                            <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-link inline-flex items-center space-x-1 text-xs font-medium text-neutral-700 hover:underline">
+                                <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-ink"></i>
                                 <span>Google Calendar</span>
                             </a>
                             <div class="flex space-x-1">
-                                <button onclick="editSimRecord('${sim.id}')" class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-600"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
-                                <button onclick="deleteSimRecord('${sim.id}')" class="p-1.5 rounded-lg hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                <button aria-label="Edit SIM" title="Edit SIM" onclick="editSimRecord('${sim.id}')" class="inline-flex items-center justify-center p-1.5 rounded-lg hover:bg-neutral-200 text-neutral-600"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                                <button aria-label="Hapus SIM" title="Hapus SIM" onclick="deleteSimRecord('${sim.id}')" class="inline-flex items-center justify-center p-1.5 rounded-lg hover:bg-neutral-200 text-neutral-600 hover:text-late"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                             </div>
                         </div>
                     </div>
@@ -2010,10 +1780,10 @@
             lucide.createIcons();
         }
 
-        function openSimModal(id = null) {
+        function openSimModal(id = null, renew = false) {
             document.getElementById('simForm').reset();
             document.getElementById('simId').value = '';
-            document.getElementById('simModalTitle').innerText = id ? 'Edit Data SIM' : 'Tambah SIM';
+            document.getElementById('simModalTitle').innerText = renew ? 'Catat Perpanjangan SIM' : id ? 'Edit Data SIM' : 'Tambah SIM';
 
             const todayStr = todayISO();
             document.getElementById('simIssueDate').value = todayStr;
@@ -2025,14 +1795,16 @@
                     document.getElementById('simId').value = sim.id;
                     document.getElementById('simType').value = sim.type;
                     document.getElementById('simOwner').value = sim.owner || '';
-                    document.getElementById('simIssueDate').value = sim.issueDate;
-                    document.getElementById('simExpiryDate').value = sim.expiryDate;
+                    if (!renew) {
+                        document.getElementById('simIssueDate').value = sim.issueDate;
+                        document.getElementById('simExpiryDate').value = sim.expiryDate;
+                    }
                 }
             }
-            document.getElementById('simModal').classList.remove('hidden');
+            showDialog('simModal');
         }
 
-        function closeSimModal() { document.getElementById('simModal').classList.add('hidden'); }
+        function closeSimModal() { document.getElementById('simModal').close(); }
 
         function autoCalcSimExpiryDate() {
             const issueVal = document.getElementById('simIssueDate').value;
@@ -2070,17 +1842,26 @@
         }
 
         // --- SETTINGS MODAL & JSON BACKUP ---
-        function openSettingsModal() { document.getElementById('settingsModal').classList.remove('hidden'); }
-        function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
+        function showDialog(id) {
+            const dialog = document.getElementById(id);
+            if (!dialog.open) dialog.showModal();
+        }
+        function openNotifModal() { showDialog('notifModal'); }
+        function closeNotifModal() { document.getElementById('notifModal').close(); }
+        function openSettingsModal() { showDialog('settingsModal'); }
+        function closeSettingsModal() { document.getElementById('settingsModal').close(); }
 
         // --- UTILS ---
-        function generateGoogleCalendarUrl(title, details, dateStr) {
-            if (!dateStr) return '#';
-            const cleanDate = dateStr.replace(/-/g, '');
-            const d = parseISODate(dateStr);
-            d.setDate(d.getDate() + 1);
-            const nextDayStr = toISODate(d).replace(/-/g, '');
-            return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}&dates=${cleanDate}/${nextDayStr}`;
+        // Acara dibuat leadDays sebelum jatuh tempo; jika sudah lewat, dibuat untuk hari ini
+        function generateGoogleCalendarUrl(title, details, dueDate, leadDays) {
+            if (!dueDate) return '#';
+            const start = parseISODate(dueDate);
+            start.setDate(start.getDate() - leadDays);
+            const startStr = [toISODate(start), todayISO()].sort()[1];
+            const end = parseISODate(startStr);
+            end.setDate(end.getDate() + 1);
+            const text = encodeURIComponent(`${title} (jatuh tempo ${formatIndoDate(dueDate)})`);
+            return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&details=${encodeURIComponent(details)}&dates=${startStr.replace(/-/g, '')}/${toISODate(end).replace(/-/g, '')}`;
         }
 
         function formatRupiah(amount) {
@@ -2190,11 +1971,6 @@
                    window.navigator.standalone === true;
         }
 
-        function isSafari() {
-            const ua = navigator.userAgent || '';
-            return /Safari/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Android/.test(ua);
-        }
-
         const INSTALL_STEPS = {
             ios: [
                 'Buka Garasiku di <b>Safari</b> (browser lain juga bisa di iOS 16.4+).',
@@ -2236,46 +2012,14 @@
                 help.innerHTML = steps.map((s, i) => `<div>${steps.length > 1 && i < steps.length - (platform === 'ios' ? 1 : 0) ? (i + 1) + '. ' : ''}${s}</div>`).join('');
             }
 
-            // Banner: tampil jika belum terpasang, belum ditutup dalam 7 hari terakhir, dan ada cara memasang
-            const banner = document.getElementById('installBanner');
-            if (!banner) return;
-            let dismissedAt = 0;
-            try { dismissedAt = Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0); } catch (e) {}
-            const recentlyDismissed = Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000;
-            const manualInstall = platform === 'ios' || (platform === 'mac' && isSafari());
-            const show = !standalone && !recentlyDismissed && (canPrompt || manualInstall);
-            banner.classList.toggle('hidden', !show);
-            if (show) {
-                const text = document.getElementById('installBannerText');
-                const bbtn = document.getElementById('installBannerBtn');
-                if (canPrompt) {
-                    if (text) text.textContent = 'Buka cepat dari layar utama dan pakai tanpa internet.';
-                    if (bbtn) bbtn.textContent = 'Pasang';
-                } else {
-                    if (text) text.textContent = platform === 'ios'
-                        ? 'Ketuk Bagikan, lalu pilih Tambah ke Layar Utama.'
-                        : 'Di Safari: menu File, lalu Tambahkan ke Dock.';
-                    if (bbtn) bbtn.textContent = 'Caranya';
-                }
-            }
         }
 
         async function promptInstall() {
-            if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                try { await deferredInstallPrompt.userChoice; } catch (e) {}
-                deferredInstallPrompt = null;
-                updateInstallUI();
-            } else {
-                openSettingsModal();
-                const sec = document.getElementById('installSection');
-                if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
-        function dismissInstallBanner() {
-            try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) {}
-            document.getElementById('installBanner')?.classList.add('hidden');
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            try { await deferredInstallPrompt.userChoice; } catch (e) {}
+            deferredInstallPrompt = null;
+            updateInstallUI();
         }
 
         function showUpdateToast(worker) {
