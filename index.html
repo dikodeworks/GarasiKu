@@ -104,6 +104,7 @@
         #notifModal { margin: calc(92px + env(safe-area-inset-top)) max(24px, calc((100vw - 1160px) / 2)) auto auto; max-height: calc(100vh - 116px); }
         /* Judul gaya balap; garis tepi menebalkan karena Google Sans berhenti di 700 */
         h2, h3, .display { font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: -.03em; line-height: 1; -webkit-text-stroke: .025em currentColor; }
+        .site-brand.display { -webkit-text-stroke-width: .05em; }
         .hero-title { font-size: clamp(2.75rem, 12vw, 8.75rem); line-height: .92; margin-left: -.06em; }
         .card-dark .text-late { color: #FF6B60; }
 
@@ -171,7 +172,7 @@
     <!-- HEADER: ukuran & gaya sama dengan dikodeworks.id -->
     <header class="site-head">
         <a href="./" class="flex flex-col select-none shrink-0" onclick="switchTab('dashboard'); return false;">
-            <h1 class="site-brand">GarasiKu<span class="logo-dot" aria-hidden="true"></span></h1>
+            <h1 class="site-brand display">GarasiKu<span class="logo-dot" aria-hidden="true"></span></h1>
             <div class="logo-subtitle mt-1">
                 <span>b</span><span>y</span><span>&nbsp;</span><span>D</span><span>i</span><span>k</span><span>o</span><span>d</span><span>e</span><span>W</span><span>o</span><span>r</span><span>k</span><span>s</span><span class="text-brand font-bold">.</span>
             </div>
