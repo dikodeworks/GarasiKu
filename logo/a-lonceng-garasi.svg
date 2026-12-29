@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Garasiku - Lonceng Garasi">
+  <title>Garasiku - Lonceng Garasi</title>
+  <path fill="#111111" fill-rule="evenodd" d="M116 27.5Q128 19 140 27.5L198 68.5Q208 75.5 208 88V156L229.5 184.5Q232 188 232 192V200Q232 208 224 208H176V140H80V208H32Q24 208 24 200V192Q24 188 26.5 184.5L48 156V88Q48 75.5 58 68.5ZM80 92H176V104H80ZM80 116H176V128H80Z"/>
+  <path fill="#ff3b30" fill-rule="evenodd" d="M98 202A30 30 0 1 1 158 202A30 30 0 1 1 98 202Z"/>
+</svg>

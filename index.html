@@ -64,10 +64,11 @@
         body {
             overscroll-behavior-y: none;
             -webkit-tap-highlight-color: transparent;
-            background-image: url('css/bg.svg');
             padding-left: env(safe-area-inset-left);
             padding-right: env(safe-area-inset-right);
         }
+        /* Elemen fixed, bukan background-attachment: fixed (tidak jalan di iOS) */
+        body::before { content: ''; position: fixed; z-index: -1; inset: 0; background: url('css/bg.svg') no-repeat right -280px bottom -200px / 940px; pointer-events: none; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { scrollbar-width: none; }
         /* iOS zoom otomatis saat fokus ke input < 16px */
@@ -80,6 +81,8 @@
         /* ---------- Header: samakan dengan dikodeworks.id ---------- */
         .site-width, .site-head { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
         .site-head { position: sticky; top: calc(16px + env(safe-area-inset-top)); z-index: 30; margin-top: calc(16px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; padding: 0 12px 0 24px; border-radius: 16px; background: rgba(255, 255, 255, .9); box-shadow: inset 0 0 0 1px rgba(46, 70, 112, .1); }
+        .site-logo { display: flex; align-items: center; gap: 12px; }
+        .site-mark { height: 40px; width: auto; flex: none; }
         .site-brand { display: inline-flex; align-items: center; font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: #111111; }
         .logo-dot { width: .22em; height: .22em; margin-left: .08em; margin-top: .3em; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 12px rgba(255, 59, 48, .7); animation: logo-blink 1.2s steps(2, start) infinite; }
         @keyframes logo-blink { to { visibility: hidden; } }
@@ -147,9 +150,12 @@
             body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
             #mainNav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid #E5E5E5; padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom)); }
             .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; padding: 0.375rem 0; font-size: 0.75rem; }
+            body::before { background-size: 560px; background-position: right -270px bottom 40px; }
             .site-width, .site-head { width: calc(100% - 32px); }
             .site-head { top: calc(12px + env(safe-area-inset-top)); margin-top: calc(12px + env(safe-area-inset-top)); height: 60px; padding: 0 8px 0 18px; }
             .site-brand { font-size: 21px; }
+            .site-logo { gap: 10px; }
+            .site-mark { height: 34px; }
             #notifModal { margin: calc(80px + env(safe-area-inset-top)) auto auto; max-height: calc(100vh - 170px); }
             .foot-panel section > a, .social a { min-height: 44px; }
             .social a { min-width: 44px; }
@@ -171,10 +177,13 @@
 
     <!-- HEADER: ukuran & gaya sama dengan dikodeworks.id -->
     <header class="site-head">
-        <a href="./" class="flex flex-col select-none shrink-0" onclick="switchTab('dashboard'); return false;">
+        <a href="./" class="site-logo select-none shrink-0" onclick="switchTab('dashboard'); return false;">
+            <svg class="site-mark" viewBox="12 18 232 220" aria-hidden="true"><path fill="#111111" d="M67.43 18L243.43 18L234.95 52L58.95 52ZM55.83 64.5L111.83 64.5L103.36 98.5L47.36 98.5ZM44.24 111L100.24 111L91.76 145L35.76 145ZM32.64 157.5L88.64 157.5L80.17 191.5L24.17 191.5ZM152.64 157.5L208.64 157.5L200.17 191.5L144.17 191.5ZM21.05 204L197.05 204L188.57 238L12.57 238Z"/><path fill="#ff3b30" d="M132.24 111L220.24 111L211.76 145L123.76 145Z"/></svg>
+            <div class="flex flex-col">
             <h1 class="site-brand display">GarasiKu<span class="logo-dot" aria-hidden="true"></span></h1>
             <div class="logo-subtitle mt-1">
                 <span>b</span><span>y</span><span>&nbsp;</span><span>D</span><span>i</span><span>k</span><span>o</span><span>d</span><span>e</span><span>W</span><span>o</span><span>r</span><span>k</span><span>s</span><span class="text-brand font-bold">.</span>
+            </div>
             </div>
         </a>
 
