@@ -1,4 +1,4 @@
-# Garasiku PWA v1.4.0 — by DikodeWorks
+# Garasiku PWA v1.5.0 — by DikodeWorks
 
 Pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan **lokal** (localStorage), semua aset di-bundle
 (tanpa CDN), sehingga aplikasi berjalan **offline** setelah dibuka sekali.
@@ -57,7 +57,7 @@ Skrip lain: `npm test` (cek logika jatuh tempo, kalender & notifikasi), `npm run
 - Lakukan **Export Backup JSON** berkala (Pengaturan). Membersihkan data situs di browser akan menghapus data.
 
 ## Struktur
-Header mengikuti gaya kartu menu Titik Temu (blok CSS "Header" di `index.html`). Latar: `css/carbon.svg` (serat karbon hitam; kilapnya di CSS `body::before`). Logo aktif: `logo/v2`; `logo/final` adalah logo lama.
+Header mengikuti gaya kartu menu Titik Temu (blok CSS "Header" di `index.html`). Latar: `css/carbon.svg` (serat karbon perak; kilapnya di CSS `body::before`). Logo aktif: `logo/v2`; `logo/final` adalah logo lama.
 
 ```
 index.html            aplikasi (Tailwind class discan dari file ini)

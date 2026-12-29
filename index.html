@@ -2,17 +2,17 @@
 <html lang="id" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <title>Garasiku by DikodeWorks</title>
     <meta name="description" content="Garasiku: pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan lokal dan bisa dipakai tanpa internet.">
 
     <!-- PWA -->
-    <meta name="theme-color" content="#111111">
+    <meta name="theme-color" content="#E5E5E5">
     <meta name="color-scheme" content="light">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
     <meta name="application-name" content="Garasiku">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -59,17 +59,11 @@
         }
         /* Elemen fixed, bukan background-attachment: fixed (tidak jalan di iOS) */
         body::before { content: ''; position: fixed; z-index: -1; inset: 0; pointer-events: none;
-            /* Karbon hitam mengilap: pantulan lampu garasi di lapisan pernis, lalu anyaman seratnya */
+            /* Karbon perak mengilap: pantulan lampu garasi di lapisan pernis, lalu anyaman seratnya */
             background:
-                linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, .03) 18.2%, rgba(255, 255, 255, .1) 36%, rgba(255, 255, 255, .02) 36.3%, transparent 58%, rgba(255, 255, 255, .09) 70%, transparent 70.3%),
-                radial-gradient(120% 60% at 50% -10%, rgba(255, 255, 255, .1), transparent 70%),
-                linear-gradient(transparent 60%, rgba(0, 0, 0, .45)),
+                linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, .1) 18.2%, rgba(255, 255, 255, .55) 36%, rgba(255, 255, 255, .05) 36.3%, transparent 58%, rgba(255, 255, 255, .45) 70%, transparent 70.3%),
                 url('css/carbon.svg') 0 0 / 24px;
         }
-        /* Teks yang langsung di atas karbon */
-        main h2.text-ink { color: #fff; }
-        main h2 .text-late { color: #ff5247; }
-        main h2 + p.text-neutral-600, #actionPanel p, main .col-span-full, main .col-span-full :is(p, svg) { color: #d4d4d4; }
         /* Kartu putih agar terpisah dari motif karbon */
         main .bg-surface.rounded-\[28px\] { background: #fff; box-shadow: 0 0 0 1px rgba(17, 17, 17, .1); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -79,7 +73,7 @@
             input, select, textarea { font-size: 16px !important; }
         }
 
-        :focus-visible { outline: 2px solid #111111; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+        :focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
 
         /* ---------- Header: gaya kartu menu Titik Temu ---------- */
         .site-width, .site-head { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
@@ -109,7 +103,7 @@
             .ticker i { margin: 0 10px 0 0; }
         }
 
-        #notifModal { margin: calc(92px + env(safe-area-inset-top)) max(24px, calc((100vw - 1160px) / 2)) auto auto; max-height: calc(100vh - 116px); }
+        @media (min-width: 768px) { #notifModal { margin: calc(92px + env(safe-area-inset-top)) max(24px, calc((100vw - 1160px) / 2)) auto auto; max-height: calc(100vh - 116px); } }
         /* Judul; garis tepi menebalkan karena Google Sans berhenti di 700 */
         h2, h3, .display { font-weight: 700; text-transform: uppercase; letter-spacing: -.03em; line-height: 1; -webkit-text-stroke: .025em currentColor; }
         .hero-title { font-size: clamp(2.75rem, 12vw, 8.75rem); line-height: .92; margin-left: -.025em; }
@@ -124,14 +118,24 @@
 
         @media (max-width: 767px) {
             button, select, .btn-link { min-height: 44px; min-width: 44px; }
-            body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
-            #mainNav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid #E5E5E5; padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom)); }
+            body { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+            /* Menu melayang di jangkauan jempol; tombol + di tengah */
+            #mainNav { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 480px; margin-inline: auto; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: #fff; border-radius: 24px; padding: 6px; box-shadow: 0 0 0 1px rgba(17, 17, 17, .1), 0 8px 24px rgba(17, 17, 17, .18); }
+            .add-btn { justify-self: center; width: 56px; height: 56px; }
+            .add-btn:active, .nav-btn:active { transform: scale(.94); }
+
+            /* Dialog menjadi lembar dari bawah; tombol simpan selalu terlihat */
+            dialog[open] { width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; margin: auto auto 0; border-width: 0; border-radius: 24px 24px 0 0; padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain; scroll-padding-bottom: 96px; animation: sheet .25s ease-out; }
+            dialog:has(.sheet-actions) { padding-bottom: 0; }
+            .sheet-actions { position: sticky; z-index: 1; bottom: 0; margin-inline: -24px; padding: 12px 24px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #E5E5E5; }
+            .sheet-actions button { flex: 1; min-height: 48px; font-size: 15px; }
+            .sheet-actions button[type="submit"] { flex: 2; }
             .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; padding: 0.375rem 0; font-size: 0.75rem; }
             .site-width, .site-head { width: calc(100% - 32px); }
-            .site-head { top: calc(12px + env(safe-area-inset-top)); margin-top: calc(12px + env(safe-area-inset-top)); height: 60px; padding: 0 8px 0 18px; }
+            .site-head { position: static; margin-top: calc(12px + env(safe-area-inset-top)); height: 60px; padding: 0 8px 0 18px; }
             .site-mark { height: 32px; }
-            #notifModal { margin: calc(80px + env(safe-area-inset-top)) auto auto; max-height: calc(100vh - 170px); }
-            .above-nav { bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
+            .ticker { margin: 16px 0 0; }
+            .above-nav { bottom: calc(6rem + env(safe-area-inset-bottom)) !important; }
 
             /* Tabel menjadi daftar kartu agar status & tanggal tidak terpotong */
             .stack-table thead { display: none; }
@@ -141,10 +145,13 @@
             .stack-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; color: #525252; }
         }
 
+        @keyframes sheet { from { transform: translateY(100%); } }
+        @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+
         html { color-scheme: light; }
     </style>
 </head>
-<body class="bg-ink text-ink font-sans min-h-full flex flex-col transition-colors duration-200">
+<body class="bg-neutral-200 text-ink font-sans min-h-full flex flex-col transition-colors duration-200">
 
     <!-- HEADER -->
     <header class="site-head">
@@ -166,6 +173,9 @@
                     <i data-lucide="wrench" class="w-5 h-5 md:hidden"></i>
                     <span>Servis</span>
                 </button>
+                <button onclick="showDialog('addModal')" class="add-btn md:hidden inline-flex items-center justify-center rounded-full bg-primary text-white transition" aria-label="Tambah dan menu lain" aria-haspopup="dialog">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </button>
                 <button onclick="switchTab('pajak')" id="tab-pajak" class="nav-btn">
                     <i data-lucide="receipt" class="w-5 h-5 md:hidden"></i>
                     <span>Pajak</span>
@@ -177,7 +187,7 @@
             </nav>
             <button onclick="openNotifModal()" id="notifBtn" class="head-link relative" aria-label="Notifikasi" title="Notifikasi">
                     <i data-lucide="bell" class="w-5 h-5"></i>
-                    <span id="notifCount" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-late text-white text-[11px] leading-[18px] font-bold text-center" aria-hidden="true"></span>
+                    <span class="notif-count hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-late text-white text-[11px] leading-[18px] font-bold text-center" aria-hidden="true"></span>
                 </button>
                 <button onclick="openSettingsModal()" class="head-link" aria-label="Pengaturan" title="Pengaturan">
                     <i data-lucide="settings" class="w-5 h-5"></i>
@@ -281,7 +291,7 @@
                     <h2 class="text-4xl sm:text-6xl text-ink">Riwayat & Catatan <span class="text-late">Servis.</span></h2>
                     <p class="mt-3 text-xs text-neutral-600">Catat kilometer, pergantian suku cadang, dan lokasi bengkel. Interval: Roda 2 tiap 2.000 KM / 2 bulan, Roda 4 tiap 5.000 KM / 3 bulan.</p>
                 </div>
-                <button onclick="openServiceModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
+                <button onclick="openServiceModal()" class="max-md:hidden inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Tambah Catatan Servis</span>
                 </button>
@@ -328,7 +338,7 @@
                     <h2 class="text-4xl sm:text-6xl text-ink">Pengingat Pajak <span class="text-late">Kendaraan.</span></h2>
                     <p class="mt-3 text-xs text-neutral-600">Pantau tenggat waktu bayar Pajak Kendaraan Bermotor (PKB).</p>
                 </div>
-                <button onclick="openTaxModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
+                <button onclick="openTaxModal()" class="max-md:hidden inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Set Pajak Kendaraan</span>
                 </button>
@@ -345,7 +355,7 @@
                     <h2 class="text-4xl sm:text-6xl text-ink">Pengingat Perpanjangan <span class="text-late">SIM.</span></h2>
                     <p class="mt-3 text-xs text-neutral-600">Golongan SIM A, B1, B2, C, CI, CII, D, dan DI.</p>
                 </div>
-                <button onclick="openSimModal()" class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
+                <button onclick="openSimModal()" class="max-md:hidden inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Tambah / Update SIM</span>
                 </button>
@@ -360,6 +370,22 @@
     <footer class="site-width site-foot mb-6 py-4 text-center text-sm text-neutral-600">
         &copy; <span id="footYear">2026</span> <a href="https://dikodeworks.id" target="_blank" rel="noopener" class="underline">DikodeWorks</a>. Hak cipta dilindungi.
     </footer>
+
+    <!-- LEMBAR TAMBAH (khusus HP): dibuka dari tombol + di menu bawah -->
+    <dialog id="addModal" aria-labelledby="addTitle" onclick="if (event.target === this) this.close()" class="bg-white text-ink">
+        <div class="flex justify-between items-center pl-5 pr-3 py-3">
+            <h3 id="addTitle" class="text-2xl">Tambah</h3>
+            <button onclick="this.closest('dialog').close()" aria-label="Tutup" class="head-link"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 px-4 pb-4">
+            <button onclick="this.closest('dialog').close(); openVehicleModal()" class="flex flex-col items-start justify-between gap-5 p-4 rounded-2xl bg-surface text-left text-base font-semibold"><i data-lucide="car" class="w-6 h-6 text-late"></i>Kendaraan</button>
+            <button onclick="this.closest('dialog').close(); openSimModal()" class="flex flex-col items-start justify-between gap-5 p-4 rounded-2xl bg-surface text-left text-base font-semibold"><i data-lucide="id-card" class="w-6 h-6 text-late"></i>SIM</button>
+            <button onclick="this.closest('dialog').close(); openTaxModal()" class="flex flex-col items-start justify-between gap-5 p-4 rounded-2xl bg-surface text-left text-base font-semibold"><i data-lucide="receipt" class="w-6 h-6 text-late"></i>Pajak</button>
+            <button onclick="this.closest('dialog').close(); openServiceModal()" class="flex flex-col items-start justify-between gap-5 p-4 rounded-2xl bg-surface text-left text-base font-semibold"><i data-lucide="wrench" class="w-6 h-6 text-late"></i>Catatan servis</button>
+            <button onclick="this.closest('dialog').close(); openNotifModal()" class="flex items-center gap-3 px-4 rounded-2xl border border-neutral-200 text-sm font-semibold" style="min-height: 52px"><i data-lucide="bell" class="w-5 h-5"></i>Notifikasi<span class="notif-count hidden ml-auto min-w-[20px] h-[20px] px-1 rounded-full bg-late text-white text-xs leading-[20px] text-center"></span></button>
+            <button onclick="this.closest('dialog').close(); openSettingsModal()" class="flex items-center gap-3 px-4 rounded-2xl border border-neutral-200 text-sm font-semibold" style="min-height: 52px"><i data-lucide="settings" class="w-5 h-5"></i>Pengaturan</button>
+        </div>
+    </dialog>
 
     <!-- PANEL NOTIFIKASI -->
     <dialog id="notifModal" aria-labelledby="notifTitle" onclick="if (event.target === this) closeNotifModal()" class="bg-white border border-neutral-200 rounded-2xl max-w-md w-[calc(100%-2rem)] shadow-2xl text-ink">
@@ -426,7 +452,7 @@
                 </button>
             </div>
 
-            <div class="pt-2 border-t border-neutral-200 flex justify-end">
+            <div class="sheet-actions pt-2 border-t border-neutral-200 flex justify-end">
                 <button onclick="closeSettingsModal()" class="px-4 py-1.5 rounded-full bg-ink text-white text-xs font-semibold">Tutup</button>
             </div>
     </dialog>
@@ -460,7 +486,7 @@
                         <input type="text" id="vehPlate" placeholder="B 1234 XYZ" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none uppercase tabular-nums">
                     </div>
                 </div>
-                <div class="pt-3 flex justify-end space-x-2">
+                <div class="sheet-actions pt-3 flex justify-end space-x-2">
                     <button type="button" onclick="closeVehicleModal()" class="px-4 py-2 rounded-full border border-neutral-200">Batal</button>
                     <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white font-semibold">Simpan Kendaraan</button>
                 </div>
@@ -545,7 +571,7 @@
                 </div>
                 <p id="srvIntervalHint" class="text-xs text-neutral-600">Interval servis: Roda 2 tiap 2.000 KM / 2 bulan, Roda 4 tiap 5.000 KM / 3 bulan.</p>
 
-                <div class="pt-3 flex justify-end space-x-2">
+                <div class="sheet-actions pt-3 flex justify-end space-x-2">
                     <button type="button" onclick="closeServiceModal()" class="px-4 py-2 rounded-full border border-neutral-200">Batal</button>
                     <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white font-semibold">Simpan Riwayat</button>
                 </div>
@@ -587,7 +613,7 @@
                     <input type="number" id="taxAmount" inputmode="numeric" placeholder="350000" class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink tabular-nums outline-none">
                 </div>
 
-                <div class="pt-3 flex justify-end space-x-2">
+                <div class="sheet-actions pt-3 flex justify-end space-x-2">
                     <button type="button" onclick="closeTaxModal()" class="px-4 py-2 rounded-full border border-neutral-200">Batal</button>
                     <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white font-semibold">Simpan Pajak</button>
                 </div>
@@ -628,7 +654,7 @@
                     <input type="date" id="simExpiryDate" required class="w-full p-2.5 rounded-xl border border-neutral-200 bg-surface text-ink outline-none">
                 </div>
 
-                <div class="pt-3 flex justify-end space-x-2">
+                <div class="sheet-actions pt-3 flex justify-end space-x-2">
                     <button type="button" onclick="closeSimModal()" class="px-4 py-2 rounded-full border border-neutral-200">Batal</button>
                     <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white font-semibold">Simpan SIM</button>
                 </div>
@@ -645,7 +671,7 @@
     <script>
         const STORAGE_KEY = 'garasiku_pwa_data';
 
-        const APP_VERSION = '1.4.0';
+        const APP_VERSION = '1.5.0';
         const WARN_DAYS = 30; // ambang "Segera" untuk pajak, SIM, dan servis (satu angka di semua tampilan)
         const LEAD_DAYS = { service: 7, tax: 30, sim: 30 }; // acara kalender dibuat sekian hari sebelum jatuh tempo
         const SIM_TYPES = ['SIM A', 'SIM B1', 'SIM B2', 'SIM C', 'SIM CI', 'SIM CII', 'SIM D', 'SIM DI'];
@@ -1245,9 +1271,10 @@
 
         // Lonceng, running text, dan isi panel notifikasi
         function renderNotifications(urgent, next) {
-            const count = document.getElementById('notifCount');
-            count.textContent = urgent.length;
-            count.classList.toggle('hidden', !urgent.length);
+            document.querySelectorAll('.notif-count').forEach(count => {
+                count.textContent = urgent.length;
+                count.classList.toggle('hidden', !urgent.length);
+            });
             document.getElementById('notifBtn').setAttribute('aria-label', urgent.length ? `Notifikasi: ${urgent.length} hal perlu diurus` : 'Notifikasi');
 
             const ticker = document.getElementById('ticker');
@@ -1307,7 +1334,7 @@
                     <h2 class="hero-title text-ink">${title} <span class="text-late">${accent}.</span></h2>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mt-6">
                         <p class="text-lg text-neutral-600 max-w-md">${sub}</p>
-                        <div class="flex flex-wrap gap-2 shrink-0">
+                        <div class="${isEmpty ? '' : 'max-md:hidden '}flex flex-wrap gap-2 shrink-0">
                             <button onclick="openVehicleModal()" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Kendaraan</span></button>
                             <button onclick="openSimModal()" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full border border-ink bg-white hover:bg-neutral-200 text-sm font-semibold transition"><i data-lucide="plus" class="w-4 h-4"></i><span>SIM</span></button>
                         </div>
@@ -1841,7 +1868,7 @@
             const grid = document.getElementById('simGrid');
             if (appData.simRecords.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full py-12 text-center border border-dashed border-neutral-300 rounded-2xl">
+                    <div class="col-span-full py-12 text-center border border-dashed border-neutral-500 rounded-2xl">
                         <i data-lucide="id-card" class="w-8 h-8 mx-auto text-neutral-600 mb-2"></i>
                         <p class="text-xs text-neutral-600">Belum ada pengingat SIM.</p>
                         <button onclick="openSimModal()" class="mt-3 px-4 py-1.5 text-xs font-semibold rounded-full bg-primary text-white">Tambah SIM Pertama</button>
