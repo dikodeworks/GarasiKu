@@ -31,6 +31,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data && event.data.type === 'REMIND') event.waitUntil(remind(event.data.items));
 });
 
 self.addEventListener('activate', (event) => {
@@ -70,5 +71,55 @@ self.addEventListener('fetch', (event) => {
     } catch (e) {
       return Response.error();
     }
+  })());
+});
+
+/* Pengingat jatuh tempo. Halaman mengirim daftar jadwal (REMIND) dan disimpan di cache 'pengingat', karena service
+ * worker tidak bisa membaca localStorage. Dicek saat aplikasi dibuka dan lewat periodicsync saat aplikasi tertutup.
+ * Tiap jadwal diberitahukan sekali per tahap: 30 hari, 7 hari, 1 hari, dan terlewat. */
+function stage(due, now) {
+  const [y, m, d] = due.split('-').map(Number);
+  const days = Math.round((new Date(y, m - 1, d) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  return { days, step: days < 0 ? -1 : [1, 7, 30].find((n) => days <= n) };
+}
+
+let queue = Promise.resolve(); // satu per satu agar tidak ada notifikasi ganda
+function remind(items) {
+  queue = queue.catch(() => {}).then(async () => {
+    const cache = await caches.open('pengingat');
+    const saved = await cache.match('pengingat.json').then((r) => r && r.json()) || { items: [], seen: [] };
+    if (items) saved.items = items;
+    if (self.Notification && Notification.permission === 'granted') {
+      const seen = [];
+      for (const it of saved.items) {
+        const { days, step } = stage(it.due, new Date());
+        if (!step) continue;
+        const key = [it.id, it.due, step].join('|');
+        seen.push(key);
+        if (saved.seen.includes(key)) continue;
+        await self.registration.showNotification(it.title, {
+          body: (days < 0 ? `Terlewat ${-days} hari` : days === 0 ? 'Jatuh tempo hari ini' : `Tinggal ${days} hari lagi`) + `, jatuh tempo ${it.dueText}.`,
+          tag: it.id, icon: 'icons/icon-192.png', lang: 'id', data: { tab: it.tab }
+        });
+      }
+      saved.seen = seen;
+    }
+    await cache.put('pengingat.json', new Response(JSON.stringify(saved)));
+  });
+  return queue;
+}
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'pengingat') event.waitUntil(remind());
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const tab = event.notification.data.tab;
+  event.waitUntil((async () => {
+    const [open] = await self.clients.matchAll({ type: 'window' });
+    if (!open) return self.clients.openWindow('./?tab=' + tab);
+    open.postMessage({ type: 'TAB', tab });
+    return open.focus();
   })());
 });

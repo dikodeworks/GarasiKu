@@ -17,6 +17,7 @@ assert.equal(run(`nextTaxDue('2024-11-20', '2026-12-27')`), '2027-11-20'); // te
 
 // Kalender: sebelum jatuh tempo, dan tidak pernah di masa lalu
 assert.equal(dates('2099-03-31', 30), '20990301/20990302');
+assert.ok(dates(run('(d => { d.setDate(d.getDate() + 5); return toISODate(d); })(new Date())'), 30).startsWith(compact('(d => { d.setDate(d.getDate() + 5); return toISODate(d); })(new Date())'))); // sudah dekat: di hari jatuh tempo
 const today = compact('todayISO()');
 assert.ok(dates('2020-01-01', 30).startsWith(today));
 assert.ok(dates(run('todayISO()'), 7).startsWith(today));
@@ -38,4 +39,21 @@ assert.equal(run(`getReminders()[2].logId`), 'new');
 // Foto kwitansi: id tetap terbawa (muat ulang & impor), dibersihkan, dan kosong untuk data lama
 const photos = JSON.parse(run(`JSON.stringify(sanitizeData({ serviceLogs: [{ photo: 'p_1' }, { photo: "x')" }, {}] }).serviceLogs.map(s => s.photo))`));
 assert.deepEqual(photos, ['p_1', 'x__', '']);
+
+// Notifikasi perangkat: sekali per tahap, tidak ganda, dan tetap jalan tanpa halaman (periodicsync)
+const store = new Map(), shown = [], on = {};
+const sw = vm.createContext({
+  Response, URL, Notification: { permission: 'default' },
+  caches: { open: async () => ({ match: async k => store.has(k) ? new Response(store.get(k)) : undefined, put: async (k, r) => { store.set(k, await r.text()); } }) },
+  self: { addEventListener: (type, fn) => { on[type] = fn; }, Notification: {}, registration: { scope: 'http://x/', showNotification: async (t, o) => { shown.push(t + ' ' + o.body.split(',')[0]); } } }
+});
+vm.runInContext(readFileSync('sw.template.js', 'utf8').replace('__PRECACHE__', '[]'), sw);
+const fire = async (type, event) => { let p; on[type]({ ...event, waitUntil: x => { p = x; } }); await p; return shown.splice(0); };
+const send = (list) => fire('message', { data: { type: 'REMIND', items: list.map(([id, n]) => ({ id, title: id, due: run(`day(${n})`), dueText: '' })) } });
+const list = [['a', 31], ['b', 30], ['c', 0], ['d', -3]];
+assert.deepEqual(await send(list), []); // belum diizinkan
+sw.Notification.permission = 'granted';
+assert.deepEqual(await fire('periodicsync', { tag: 'pengingat' }), ['b Tinggal 30 hari lagi', 'c Jatuh tempo hari ini', 'd Terlewat 3 hari']);
+assert.deepEqual(await send(list), []); // tidak diulang
+assert.deepEqual(await send([['b', 7]]), ['b Tinggal 7 hari lagi']);
 console.log('OK');

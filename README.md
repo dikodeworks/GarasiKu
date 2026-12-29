@@ -1,4 +1,4 @@
-# Garasiku PWA v1.2.0 — by DikodeWorks
+# Garasiku PWA v1.4.0 — by DikodeWorks
 
 Pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan **lokal** (localStorage), semua aset di-bundle
 (tanpa CDN), sehingga aplikasi berjalan **offline** setelah dibuka sekali.
@@ -43,18 +43,21 @@ Jika lupa `npm run build`, perubahan tidak akan terdeteksi oleh service worker.
 > halaman utama di-cache lewat `./` dan respons hasil redirect dibersihkan di `sw.template.js`. Jangan ditambahkan kembali.
 > Jika browser masih menyimpan service worker lama yang rusak: DevTools → Application → Service Workers → Unregister, lalu Clear site data.
 
-Skrip lain: `npm test` (cek logika jatuh tempo & kalender), `npm run vendor` (salin Chart.js/Lucide/font dari node_modules), `npm run icons` (buat ulang ikon).
+Skrip lain: `npm test` (cek logika jatuh tempo, kalender & notifikasi), `npm run vendor` (salin Chart.js/Lucide/font dari node_modules), `npm run icons` (buat ulang ikon).
 
 ## 5. Catatan data
-- **Pengingat:** aplikasi tidak mengirim notifikasi sendiri. Tombol **Kalender** membuat acara Google Calendar 30 hari sebelum
-  jatuh tempo pajak/SIM dan 7 hari sebelum servis (atau hari ini bila sudah dekat/terlewat).
+- **Notifikasi perangkat:** diaktifkan lewat lonceng. Muncul sekali di tiap tahap: 30 hari, 7 hari, 1 hari sebelum jatuh tempo, dan saat terlewat.
+  Dicek setiap aplikasi dibuka. Saat aplikasi tertutup hanya jalan di Chrome/Edge dengan aplikasi terpasang (Periodic Background Sync, waktunya
+  ditentukan browser); iPhone tidak mendukungnya tanpa server push.
+- **Google Calendar:** tombolnya membuat acara 30 hari sebelum jatuh tempo pajak/SIM dan 7 hari sebelum servis. Jika hari itu sudah lewat,
+  acara dibuat di hari jatuh tempo (atau hari ini bila terlewat).
 - Data milik **satu browser + satu domain**. Ganti domain/subdomain = data tidak ikut. Pindahkan dengan Export/Import JSON.
 - **iOS:** aplikasi di Layar Utama memakai penyimpanan terpisah dari Safari. Impor backup setelah memasang.
 - **Foto kwitansi:** salinannya disimpan di perangkat (IndexedDB), tidak diunggah, dan **tidak ikut** di Export Backup JSON.
 - Lakukan **Export Backup JSON** berkala (Pengaturan). Membersihkan data situs di browser akan menghapus data.
 
 ## Struktur
-Header dan footer mengikuti gaya [dikodeworks.id](https://dikodeworks.id) (blok CSS "Header & footer" di `index.html`).
+Header mengikuti gaya kartu menu Titik Temu (blok CSS "Header" di `index.html`). Latar: `css/carbon.svg` (serat karbon hitam; kilapnya di CSS `body::before`) dan `css/rollbar.svg` (roll bar rally). Logo aktif: `logo/v2`; `logo/final` adalah logo lama.
 
 ```
 index.html            aplikasi (Tailwind class discan dari file ini)

@@ -1,4 +1,4 @@
-// Menyalin ikon logo Rolling Door dari logo/final/web ke icons/ (nama berkas mengikuti manifest dan index.html).
+// Menyalin ikon logo Kandang G dari logo/v2/web ke icons/ (nama berkas mengikuti manifest dan index.html).
 import { copyFileSync, mkdirSync } from 'node:fs';
 mkdirSync('icons', { recursive: true });
 
@@ -10,5 +10,5 @@ const files = {
   'maskable-512.png': 'icon-maskable-512.png',
   'apple-touch-icon.png': 'apple-touch-icon.png',
 };
-for (const [from, to] of Object.entries(files)) copyFileSync(`logo/final/web/${from}`, `icons/${to}`);
+for (const [from, to] of Object.entries(files)) copyFileSync(`logo/v2/web/${from}`, `icons/${to}`);
 console.log('icons OK');

@@ -1,6 +1,6 @@
 {
   "name": "garasiku-pwa",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "description": "Garasiku by DikodeWorks — PWA pengingat servis, pajak, dan SIM kendaraan",
   "scripts": {
     "vendor": "node tools/vendor.mjs",

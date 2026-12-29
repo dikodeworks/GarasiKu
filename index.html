@@ -7,12 +7,12 @@
     <meta name="description" content="Garasiku: pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan lokal dan bisa dipakai tanpa internet.">
 
     <!-- PWA -->
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#111111">
     <meta name="color-scheme" content="light">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
     <meta name="application-name" content="Garasiku">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,18 +40,8 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 9999px; }
         
-        /* Exact Width Logo Alignment for by DikodeWorks. */
-        .logo-subtitle {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1;
-            text-transform: none;
-            color: #525252;
-        }
+        .logo-subtitle { font-size: 14px; white-space: nowrap; line-height: 1; letter-spacing: -.01em; color: #111111; }
+        .logo-subtitle b { font-weight: 700; }
 
         .range-btn.active {
             background-color: #111111;
@@ -68,7 +58,21 @@
             padding-right: env(safe-area-inset-right);
         }
         /* Elemen fixed, bukan background-attachment: fixed (tidak jalan di iOS) */
-        body::before { content: ''; position: fixed; z-index: -1; inset: 0; background: url('css/bg.svg') no-repeat right -280px bottom -200px / 940px; pointer-events: none; }
+        body::before { content: ''; position: fixed; z-index: -1; inset: 0; pointer-events: none;
+            /* Karbon hitam mengilap: pantulan lampu garasi di lapisan pernis, roll bar, lalu anyaman seratnya */
+            background:
+                linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, .03) 18.2%, rgba(255, 255, 255, .1) 36%, rgba(255, 255, 255, .02) 36.3%, transparent 58%, rgba(255, 255, 255, .09) 70%, transparent 70.3%),
+                radial-gradient(120% 60% at 50% -10%, rgba(255, 255, 255, .1), transparent 70%),
+                linear-gradient(transparent 60%, rgba(0, 0, 0, .45)),
+                url('css/rollbar.svg') center / cover no-repeat,
+                url('css/carbon.svg') 0 0 / 24px;
+        }
+        /* Teks yang langsung di atas karbon */
+        main h2.text-ink { color: #fff; }
+        main h2 .text-late { color: #ff5247; }
+        main h2 + p.text-neutral-600, #actionPanel p, main .col-span-full, main .col-span-full :is(p, svg) { color: #d4d4d4; }
+        /* Kartu putih agar terpisah dari motif karbon */
+        main .bg-surface.rounded-\[28px\] { background: #fff; box-shadow: 0 0 0 1px rgba(17, 17, 17, .1); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { scrollbar-width: none; }
         /* iOS zoom otomatis saat fokus ke input < 16px */
@@ -76,23 +80,25 @@
             input, select, textarea { font-size: 16px !important; }
         }
 
-        :focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+        :focus-visible { outline: 2px solid #111111; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 
-        /* ---------- Header: samakan dengan dikodeworks.id ---------- */
+        /* ---------- Header: gaya kartu menu Titik Temu ---------- */
         .site-width, .site-head { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-        .site-head { position: sticky; top: calc(16px + env(safe-area-inset-top)); z-index: 30; margin-top: calc(16px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; padding: 0 12px 0 24px; border-radius: 16px; background: rgba(255, 255, 255, .9); box-shadow: inset 0 0 0 1px rgba(46, 70, 112, .1); }
-        .site-logo { display: flex; align-items: center; gap: 12px; }
-        .site-mark { height: 40px; width: auto; flex: none; }
-        .site-brand { display: inline-flex; align-items: center; font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: #111111; }
-        .logo-dot { width: .22em; height: .22em; margin-left: .08em; margin-top: .3em; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 12px rgba(255, 59, 48, .7); animation: logo-blink 1.2s steps(2, start) infinite; }
-        @keyframes logo-blink { to { visibility: hidden; } }
-        @media (prefers-reduced-motion: reduce) { .logo-dot { animation: none; } }
-        .nav-btn, .head-link { min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 16px; font-weight: 500; color: #111111; }
-        .nav-btn:hover, .head-link:hover, .nav-btn[aria-current="page"] { background: #ededed; }
-        .nav-btn[aria-current="page"] { font-weight: 600; }
+        .site-head { position: sticky; top: calc(16px + env(safe-area-inset-top)); z-index: 30; margin-top: calc(16px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding: 0 10px 0 20px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(17, 17, 17, .1), 0 8px 24px rgba(17, 17, 17, .06); }
+        .site-logo { display: flex; align-items: center; gap: 10px; }
+        .site-mark { height: 34px; width: auto; flex: none; }
+        /* Lebar tulisan GARASIKU mengikuti lebar "by DikodeWorks." */
+        .site-brand svg { display: block; width: 0; min-width: 100%; height: auto; }
+        .nav-btn, .head-link { min-height: 44px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 500; color: #111111; }
+        .nav-btn:hover, .nav-btn[aria-current="page"] { color: #E30613; }
+        .nav-btn[aria-current="page"] { font-weight: 700; }
+        .head-link:hover { background: #ededed; }
         .head-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; }
 
-        .ticker { width: 100%; margin: 32px 0 12px; transform: skewY(-1deg); }
+
+        .site-foot { border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(17, 17, 17, .1); }
+
+        .ticker { width: 100%; margin: 32px 0 12px; }
         .ticker > span { flex: none; min-width: 100%; padding: 14px 0; white-space: nowrap; animation: ticker linear infinite; }
         .ticker:hover > span, .ticker:focus-visible > span { animation-play-state: paused; }
         .ticker i { display: inline-block; width: 6px; height: 6px; margin: 0 24px; border-radius: 50%; background: #fff; vertical-align: middle; }
@@ -105,40 +111,12 @@
         }
 
         #notifModal { margin: calc(92px + env(safe-area-inset-top)) max(24px, calc((100vw - 1160px) / 2)) auto auto; max-height: calc(100vh - 116px); }
-        /* Judul gaya balap; garis tepi menebalkan karena Google Sans berhenti di 700 */
-        h2, h3, .display { font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: -.03em; line-height: 1; -webkit-text-stroke: .025em currentColor; }
-        .site-brand.display { -webkit-text-stroke-width: .05em; }
-        .hero-title { font-size: clamp(2.75rem, 12vw, 8.75rem); line-height: .92; margin-left: -.06em; }
-        .card-dark .text-late { color: #FF6B60; }
+        /* Judul; garis tepi menebalkan karena Google Sans berhenti di 700 */
+        h2, h3, .display { font-weight: 700; text-transform: uppercase; letter-spacing: -.03em; line-height: 1; -webkit-text-stroke: .025em currentColor; }
+        .hero-title { font-size: clamp(2.75rem, 12vw, 8.75rem); line-height: .92; margin-left: -.025em; }
 
-        /* Footer: salinan dari bootcamp.dikodeworks.my.id */
-        .site-foot { margin-top: auto; line-height: 1.6; color: #111111; }
-        .foot-panel { display: grid; gap: 28px; padding: 24px 18px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(46, 70, 112, .1); font-size: 15px; }
-        .site-foot h2 { margin-bottom: 10px; font-size: 20px; font-style: normal; text-transform: none; line-height: 1.1; -webkit-text-stroke: 0; }
-        .site-foot h2 .logo-dot { display: inline-block; margin-top: 0; box-shadow: none; }
-        .site-foot p { color: #333333; }
-        .foot-about br { display: none; }
-        .foot-panel section > a { display: flex; align-items: center; gap: 10px; width: fit-content; font-weight: 500; }
-        .foot-panel section > a span { text-decoration: underline; text-underline-offset: 4px; }
-        .foot-panel section > a:hover { color: #c9271b; }
-        .line-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-        .social { display: flex; align-items: center; margin-left: -6px; }
-        .social a { display: grid; place-items: center; padding: 6px; }
-        .social svg { width: 20px; height: 20px; }
-        .social strong { margin-left: 4px; font-weight: 500; }
-        .site-foot .legal { padding: 16px 0 28px; text-align: center; font-size: 14px; color: #5a5d63; }
-        .legal a { text-decoration: underline; text-underline-offset: 3px; }
-        @media (min-width: 640px) {
-            .foot-panel { grid-template-columns: 1fr 1fr; padding: 32px 24px; font-size: 17px; }
-            .foot-about { grid-column: 1 / -1; }
-            .foot-about br { display: inline; }
-            .site-foot h2 { margin-bottom: 16px; font-size: 24px; }
-            .foot-panel section:not(.foot-about) p { font-size: 16px; }
-        }
-        @media (min-width: 1180px) {
-            .foot-panel { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-            .foot-about { grid-column: auto; }
-        }
+        /* Keterangan mengambang di ujung progres; dijepit agar tidak keluar kartu */
+        .sim-float { position: absolute; top: 12px; left: clamp(76px, var(--p), 100% - 76px); transform: translateX(-50%); padding: 8px 12px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgba(17, 17, 17, .1), 0 4px 12px rgba(17, 17, 17, .12); font-size: 12px; line-height: 1; font-weight: 600; white-space: nowrap; }
 
         dialog::backdrop { background: rgb(0 0 0 / 0.5); }
         dialog { max-height: 90vh; overflow-y: auto; }
@@ -150,16 +128,10 @@
             body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
             #mainNav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid #E5E5E5; padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom)); }
             .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; padding: 0.375rem 0; font-size: 0.75rem; }
-            body::before { background-size: 560px; background-position: right -270px bottom 40px; }
             .site-width, .site-head { width: calc(100% - 32px); }
             .site-head { top: calc(12px + env(safe-area-inset-top)); margin-top: calc(12px + env(safe-area-inset-top)); height: 60px; padding: 0 8px 0 18px; }
-            .site-brand { font-size: 21px; }
-            .site-logo { gap: 10px; }
-            .site-mark { height: 34px; }
+            .site-mark { height: 32px; }
             #notifModal { margin: calc(80px + env(safe-area-inset-top)) auto auto; max-height: calc(100vh - 170px); }
-            .foot-panel section > a, .social a { min-height: 44px; }
-            .social a { min-width: 44px; }
-            .social { margin-left: -12px; }
             .above-nav { bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
 
             /* Tabel menjadi daftar kartu agar status & tanggal tidak terpotong */
@@ -173,17 +145,15 @@
         html { color-scheme: light; }
     </style>
 </head>
-<body class="bg-white text-ink font-sans min-h-full flex flex-col transition-colors duration-200">
+<body class="bg-ink text-ink font-sans min-h-full flex flex-col transition-colors duration-200">
 
-    <!-- HEADER: ukuran & gaya sama dengan dikodeworks.id -->
+    <!-- HEADER -->
     <header class="site-head">
         <a href="./" class="site-logo select-none shrink-0" onclick="switchTab('dashboard'); return false;">
-            <svg class="site-mark" viewBox="12 18 232 220" aria-hidden="true"><path fill="#111111" d="M67.43 18L243.43 18L234.95 52L58.95 52ZM55.83 64.5L111.83 64.5L103.36 98.5L47.36 98.5ZM44.24 111L100.24 111L91.76 145L35.76 145ZM32.64 157.5L88.64 157.5L80.17 191.5L24.17 191.5ZM152.64 157.5L208.64 157.5L200.17 191.5L144.17 191.5ZM21.05 204L197.05 204L188.57 238L12.57 238Z"/><path fill="#ff3b30" d="M132.24 111L220.24 111L211.76 145L123.76 145Z"/></svg>
-            <div class="flex flex-col">
-            <h1 class="site-brand display">GarasiKu<span class="logo-dot" aria-hidden="true"></span></h1>
-            <div class="logo-subtitle mt-1">
-                <span>b</span><span>y</span><span>&nbsp;</span><span>D</span><span>i</span><span>k</span><span>o</span><span>d</span><span>e</span><span>W</span><span>o</span><span>r</span><span>k</span><span>s</span><span class="text-brand font-bold">.</span>
-            </div>
+            <svg class="site-mark" viewBox="26 10 204 230" aria-hidden="true"><path fill="none" stroke="#111111" stroke-width="36" d="M210 110L210 99A20.83 20.83 0 0 0 200.9 81.8L148.3 45.87A36 36 0 0 0 107.7 45.87L61.7 77.28A36 36 0 0 0 46 107L46 184A36 36 0 0 0 82 220L187.5 220A22.5 22.5 0 0 0 210 197.5L210 175"/><path fill="#ff3b30" d="M124 140H228V176H124Z"/></svg>
+            <div>
+                <h1 class="site-brand"><svg viewBox="0 0 675 100" role="img" aria-label="Garasiku"><path fill="none" stroke="#111111" stroke-width="20" stroke-linejoin="round" d="M76 10L34 10A24 24 0 0 0 10 34L10 66A24 24 0 0 0 34 90L51 90A19 19 0 0 0 70 71L70 52L42 52M103 100L103 47.19A24 24 0 0 1 111.6 28.81L118.6 22.94A24 24 0 0 1 149.4 22.94L156.4 28.81A24 24 0 0 1 165 47.19L165 100M103 68L165 68M198 100L198 10L235 10A23 23 0 0 1 258 33L258 33A23 23 0 0 1 235 56L198 56M228 56L249.1 71.49A21.71 21.71 0 0 1 258 89L258 100M291 100L291 47.19A24 24 0 0 1 299.6 28.81L306.6 22.94A24 24 0 0 1 337.4 22.94L344.4 28.81A24 24 0 0 1 353 47.19L353 100M291 68L353 68M452 10L406 10A20 20 0 0 0 386 30L386 30A20 20 0 0 0 406 50L426 50A20 20 0 0 1 446 70L446 70A20 20 0 0 1 426 90L380 90M479 0L479 100M512 0L512 100M572 0L572 14.06A24 24 0 0 1 565 31.03L553 42.97A24 24 0 0 1 536.1 50L512 50M538 50L542 50A9.657 9.657 0 0 1 548.8 52.83L565 68.97A24 24 0 0 1 572 85.94L572 100M605 0L605 66A24 24 0 0 0 629 90L641 90A24 24 0 0 0 665 66L665 0"/></svg></h1>
+                <div class="logo-subtitle mt-1">by <b>DikodeWorks<span class="text-brand">.</span></b></div>
             </div>
         </a>
 
@@ -388,31 +358,8 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="site-foot site-width">
-        <div class="foot-panel">
-            <section class="foot-about">
-                <h2>Tentang kami<span class="logo-dot" aria-hidden="true"></span></h2>
-                <p>Komunitas untuk semua lapisan teknologi, <br>dari automation dan AI sampai security. <br>Kami belajar sambil bikin, lalu saling berbagi.</p>
-            </section>
-            <section>
-                <h2>Kontak<span class="logo-dot" aria-hidden="true"></span></h2>
-                <p>Tanya apa saja, kami senang ngobrol.</p>
-                <a href="mailto:contact@dikodeworks.id"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6.5L2 7" /></svg><span>contact@dikodeworks.id</span></a>
-                <a href="https://wa.me/6285167777963" target="_blank" rel="noopener" aria-label="WhatsApp +62 851-6777-7963"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6l-4 4V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /><path d="M7 10h10M7 14h6" /></svg><span>+62 851-6777-7963</span></a>
-            </section>
-            <section>
-                <h2>Media sosial<span class="logo-dot" aria-hidden="true"></span></h2>
-                <p>Ikuti kabar terbaru kami di sini.</p>
-                <div class="social">
-                <a href="https://www.instagram.com/dikodeworks/" target="_blank" rel="noopener" aria-label="DikodeWorks Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="2.2" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="2" y1="22" x2="22" y2="2"><stop stop-color="#f58529"/><stop offset=".5" stop-color="#dd2a7b"/><stop offset="1" stop-color="#8134af"/></linearGradient></defs><rect x="2.1" y="2.1" width="19.8" height="19.8" rx="5.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="url(#ig)" stroke="none"/></svg></a>
-                <a href="https://www.youtube.com/@dikodeworks" target="_blank" rel="noopener" aria-label="DikodeWorks YouTube"><svg viewBox="0 0 24 24" fill="#ff0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-                <a href="https://www.tiktok.com/@dikodeworks" target="_blank" rel="noopener" aria-label="DikodeWorks TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-                <strong>DikodeWorks</strong>
-            </div>
-            </section>
-        </div>
-        <p class="legal">&copy; <span id="footYear">2026</span> <a href="https://dikodeworks.id" target="_blank" rel="noopener">DikodeWorks</a>. Hak cipta dilindungi.</p>
+    <footer class="site-width site-foot mb-6 py-4 text-center text-sm text-neutral-600">
+        &copy; <span id="footYear">2026</span> <a href="https://dikodeworks.id" target="_blank" rel="noopener" class="underline">DikodeWorks</a>. Hak cipta dilindungi.
     </footer>
 
     <!-- PANEL NOTIFIKASI -->
@@ -420,6 +367,10 @@
         <div class="flex justify-between items-center pl-5 pr-3 py-3 border-b border-neutral-200">
             <h3 id="notifTitle" class="text-2xl">Notifikasi</h3>
             <button onclick="closeNotifModal()" aria-label="Tutup" class="head-link"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="px-5 py-4 border-b border-neutral-200 space-y-3">
+            <p id="alertStatus" role="status" class="text-sm text-neutral-600"></p>
+            <button id="alertBtn" onclick="enableAlerts()" class="hidden w-full py-3 rounded-full bg-ink hover:bg-neutral-700 text-white text-sm font-semibold transition">Aktifkan notifikasi perangkat</button>
         </div>
         <div id="notifList"></div>
     </dialog>
@@ -695,7 +646,7 @@
     <script>
         const STORAGE_KEY = 'garasiku_pwa_data';
 
-        const APP_VERSION = '1.2.0';
+        const APP_VERSION = '1.4.0';
         const WARN_DAYS = 30; // ambang "Segera" untuk pajak, SIM, dan servis (satu angka di semua tampilan)
         const LEAD_DAYS = { service: 7, tax: 30, sim: 30 }; // acara kalender dibuat sekian hari sebelum jatuh tempo
         const SIM_TYPES = ['SIM A', 'SIM B1', 'SIM B2', 'SIM C', 'SIM CI', 'SIM CII', 'SIM D', 'SIM DI'];
@@ -1231,24 +1182,51 @@
         function renderActionRow(r, i) {
             const [label, action] = DONE_ACTIONS[r.kind](r.refId);
             return `
-                <li class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <li class="p-4 sm:px-5 flex flex-col gap-3">
                     <div class="min-w-0">
                         <div class="text-base font-semibold break-words">${esc(r.title)}</div>
                         <div class="text-sm text-neutral-600">${r.kategori} • <strong class="${r.status === 'TERLEWAT' ? 'text-late' : 'text-ink'}">${daysText(r.diff)}</strong></div>
                     </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
                         <button onclick="closeNotifModal(); ${action}" class="px-4 py-2 rounded-full text-sm font-semibold transition ${i === 0 ? 'bg-primary hover:bg-primary-dark text-white' : 'border border-neutral-300 hover:bg-neutral-200'}">${label}</button>
-                        <a href="${r.gcalUrl}" target="_blank" rel="noopener noreferrer" aria-label="Tambah ke Google Calendar: ${r.kategori} ${esc(r.title)}" title="Tambah ke Google Calendar" class="btn-link inline-flex items-center justify-center p-2.5 rounded-full border border-neutral-300 hover:bg-neutral-200 transition">
-                            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <a href="${r.gcalUrl}" target="_blank" rel="noopener noreferrer" aria-label="Tambah ke Google Calendar: ${r.kategori} ${esc(r.title)}" title="Tambah ke Google Calendar" class="btn-link inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-neutral-300 hover:bg-neutral-200 text-sm font-semibold transition">
+                            <i data-lucide="calendar-plus" class="w-4 h-4"></i><span>Google Calendar</span>
                         </a>
                     </div>
                 </li>`;
         }
 
         // Speedometer: 41 garis sepanjang 270 derajat; yang menyala = porsi masa berlaku yang sudah terpakai
+        // Persen masa berlaku yang sudah terpakai
+        function usedPercent(r) {
+            const total = parseISODate(r.dueDate) - parseISODate(r.startDate);
+            return r.diff < 0 || !(total > 0) ? 100 : Math.min(100, Math.max(0, 100 - r.diff * 864e5 / total * 100));
+        }
+
+        function renderSimProgress(sim, r) {
+            const name = `<h4 class="text-sm font-semibold break-words">${esc([sim.type, sim.owner].filter(Boolean).join(' • '))}</h4>`;
+            if (!r) return `<div>${name}<button onclick="openSimModal('${sim.id}')" class="mt-3 px-4 py-2 rounded-full bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition">Atur masa berlaku</button></div>`;
+            const used = usedPercent(r);
+            const late = r.diff < 0;
+            const text = late ? `Terlewat ${-r.diff} hari` : r.diff === 0 ? 'Habis hari ini' : `Tinggal ${r.diff} hari lagi`;
+            return `
+                <div class="min-w-0">
+                    ${name}
+                    <div class="relative pt-12">
+                        <div class="sim-float ${late ? 'text-late' : ''}" style="--p:${used.toFixed(1)}%">${text}</div>
+                        <div role="progressbar" aria-label="Masa berlaku ${esc(sim.type)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(used)}" aria-valuetext="${text}" class="h-2 rounded-full bg-neutral-200 overflow-hidden">
+                            <div class="h-full rounded-full ${late ? 'bg-late' : 'bg-ink'}" style="width:${used.toFixed(1)}%"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between gap-4 mt-3 text-xs text-neutral-600">
+                        <span>Terbit<br><b class="font-semibold text-ink">${formatIndoDate(r.startDate)}</b></span>
+                        <span class="text-right">Berlaku sampai<br><b class="font-semibold text-ink">${formatIndoDate(r.dueDate)}</b></span>
+                    </div>
+                </div>`;
+        }
+
         function renderGauge(label, r, emptyAction) {
-            const total = r ? parseISODate(r.dueDate) - parseISODate(r.startDate) : 0;
-            const used = !r ? -1 : r.diff < 0 || !(total > 0) ? 100 : Math.min(100, Math.max(0, 100 - r.diff * 864e5 / total * 100));
+            const used = r ? usedPercent(r) : -1;
             const late = r?.status === 'TERLEWAT';
             const ticks = Array.from({ length: 41 }, (_, i) => `<line x1="60" y1="4" x2="60" y2="${i % 10 ? 12 : 17}" transform="rotate(${-135 + i * 6.75} 60 60)" class="${i * 2.5 <= used ? (late ? 'stroke-late' : 'stroke-current') : 'stroke-current opacity-20'}"/>`).join('');
             return `
@@ -1284,6 +1262,35 @@
                 : `<p class="px-5 py-8 text-sm text-neutral-600 text-center">Tidak ada yang perlu diurus.${next ? `<br>Berikutnya: ${next.kategori}, ${esc(next.title)}, ${daysText(next.diff)}.` : ''}</p>`;
         }
 
+        // --- NOTIFIKASI PERANGKAT: service worker yang menampilkan, supaya bisa juga saat aplikasi tertutup (lihat sw.template.js) ---
+        async function sendReminders(reminders = getReminders()) {
+            if (!('serviceWorker' in navigator)) return;
+            const items = reminders.map(r => ({
+                id: `${r.kind}:${r.refId}`, due: r.dueDate, title: `${r.kategori}: ${r.title}`,
+                dueText: formatIndoDate(r.dueDate), tab: { service: 'service', tax: 'pajak', sim: 'sim' }[r.kind]
+            }));
+            const reg = await navigator.serviceWorker.ready;
+            reg.active.postMessage({ type: 'REMIND', items });
+            // Hanya Chrome/Edge dengan aplikasi terpasang; browser lain menolak dan pengingat muncul saat aplikasi dibuka
+            if (window.Notification?.permission === 'granted') reg.periodicSync?.register('pengingat', { minInterval: 864e5 }).catch(() => {});
+        }
+
+        function renderAlertStatus() {
+            const permission = window.Notification?.permission;
+            document.getElementById('alertBtn').classList.toggle('hidden', permission !== 'default');
+            document.getElementById('alertStatus').textContent = {
+                granted: `Notifikasi perangkat aktif, mulai ${WARN_DAYS} hari sebelum jatuh tempo. Agar tetap diingatkan saat aplikasi lama tidak dibuka, tambahkan juga ke Google Calendar.`,
+                denied: 'Notifikasi diblokir. Izinkan Garasiku lewat pengaturan notifikasi browser atau perangkat.',
+                default: `Dapatkan notifikasi di perangkat ini mulai ${WARN_DAYS} hari sebelum jatuh tempo.`
+            }[permission] || 'Browser ini belum mendukung notifikasi. Di iPhone, pasang dulu Garasiku ke Layar Utama lalu buka dari sana.';
+        }
+
+        async function enableAlerts() {
+            await Notification.requestPermission();
+            renderAlertStatus();
+            sendReminders();
+        }
+
         function renderGarage() {
             const reminders = getReminders();
             const isEmpty = !appData.vehicles.length && !appData.simRecords.length;
@@ -1292,6 +1299,7 @@
             document.getElementById('historyArea').classList.toggle('hidden', isEmpty);
 
             renderNotifications(urgent, next);
+            sendReminders(reminders);
 
             const [title, accent, sub] = isEmpty ? ['Garasi masih', 'kosong', 'Tambahkan kendaraan atau SIM. Kami bantu ingatkan servis, pajak, dan masa berlakunya.']
                 : ['Garasi', 'Saya', `${appData.vehicles.length} kendaraan / ${appData.simRecords.length} SIM`];
@@ -1326,10 +1334,10 @@
                         <button aria-label="Hapus ${esc(v.model)}" title="Hapus" onclick="deleteVehicle('${v.id}')" class="inline-flex items-center justify-center p-2 rounded-lg hover:bg-neutral-200 text-neutral-600 hover:text-late"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </div>
                 </article>`).join('') + (!appData.simRecords.length ? '' : `
-                <article class="card-dark p-5 sm:p-8 rounded-[28px] bg-ink text-white md:odd:col-span-2">
+                <article class="p-5 sm:p-8 rounded-[28px] bg-surface md:odd:col-span-2">
                     <h3 class="text-2xl sm:text-3xl">Surat Izin Mengemudi</h3>
-                    <div class="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-4 mt-6">
-                        ${appData.simRecords.map(s => renderGauge(esc([s.type, s.owner].filter(Boolean).join(' • ')), find('sim', s.id), `openSimModal('${s.id}')`)).join('')}
+                    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-12 gap-y-8 mt-6">
+                        ${appData.simRecords.map(s => renderSimProgress(s, find('sim', s.id))).join('')}
                     </div>
                 </article>`);
             lucide.createIcons();
@@ -1954,18 +1962,19 @@
             const dialog = document.getElementById(id);
             if (!dialog.open) dialog.showModal();
         }
-        function openNotifModal() { showDialog('notifModal'); }
+        function openNotifModal() { renderAlertStatus(); showDialog('notifModal'); }
         function closeNotifModal() { document.getElementById('notifModal').close(); }
         function openSettingsModal() { showDialog('settingsModal'); }
         function closeSettingsModal() { document.getElementById('settingsModal').close(); }
 
         // --- UTILS ---
-        // Acara dibuat leadDays sebelum jatuh tempo; jika sudah lewat, dibuat untuk hari ini
+        // Acara dibuat leadDays sebelum jatuh tempo; jika hari itu sudah lewat, tepat di hari jatuh tempo; jika terlewat, hari ini
         function generateGoogleCalendarUrl(title, details, dueDate, leadDays) {
             if (!dueDate) return '#';
-            const start = parseISODate(dueDate);
-            start.setDate(start.getDate() - leadDays);
-            const startStr = [toISODate(start), todayISO()].sort()[1];
+            const lead = parseISODate(dueDate);
+            lead.setDate(lead.getDate() - leadDays);
+            const today = todayISO();
+            const startStr = [toISODate(lead), dueDate, today].find(d => d >= today);
             const end = parseISODate(startStr);
             end.setDate(end.getDate() + 1);
             const text = encodeURIComponent(`${title} (jatuh tempo ${formatIndoDate(dueDate)})`);
@@ -2169,9 +2178,16 @@
                     if (updateRequested) location.reload();
                 });
 
-                // Cek versi baru setiap aplikasi kembali dibuka/difokuskan
+                // Cek versi baru dan pengingat setiap aplikasi kembali dibuka/difokuskan
                 document.addEventListener('visibilitychange', () => {
-                    if (document.visibilityState === 'visible' && swRegistration) swRegistration.update().catch(() => {});
+                    if (document.visibilityState !== 'visible') return;
+                    if (swRegistration) swRegistration.update().catch(() => {});
+                    sendReminders();
+                });
+
+                // Notifikasi diklik saat aplikasi sudah terbuka
+                navigator.serviceWorker.addEventListener('message', (e) => {
+                    if (e.data?.type === 'TAB' && TABS.includes(e.data.tab)) switchTab(e.data.tab);
                 });
             }
         }
