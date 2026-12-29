@@ -59,12 +59,11 @@
         }
         /* Elemen fixed, bukan background-attachment: fixed (tidak jalan di iOS) */
         body::before { content: ''; position: fixed; z-index: -1; inset: 0; pointer-events: none;
-            /* Karbon hitam mengilap: pantulan lampu garasi di lapisan pernis, roll bar, lalu anyaman seratnya */
+            /* Karbon hitam mengilap: pantulan lampu garasi di lapisan pernis, lalu anyaman seratnya */
             background:
                 linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, .03) 18.2%, rgba(255, 255, 255, .1) 36%, rgba(255, 255, 255, .02) 36.3%, transparent 58%, rgba(255, 255, 255, .09) 70%, transparent 70.3%),
                 radial-gradient(120% 60% at 50% -10%, rgba(255, 255, 255, .1), transparent 70%),
                 linear-gradient(transparent 60%, rgba(0, 0, 0, .45)),
-                url('css/rollbar.svg') center / cover no-repeat,
                 url('css/carbon.svg') 0 0 / 24px;
         }
         /* Teks yang langsung di atas karbon */

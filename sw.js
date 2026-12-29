@@ -5,14 +5,13 @@
  * Catatan hosting (Cloudflare Workers/Pages): "/index.html" di-redirect ke "/". Respons hasil redirect
  * TIDAK boleh dipakai untuk menjawab navigasi (browser menolak -> halaman gagal dibuka setelah refresh),
  * jadi halaman utama hanya di-cache lewat "./" dan semua respons "redirected" dibersihkan dulu. */
-const VERSION = '27b4edca1d';
+const VERSION = '801b4a3a66';
 const CACHE = 'garasiku-' + VERSION;
 const PRECACHE = [
   "./",
   "css/app.css",
   "css/carbon.svg",
   "css/fonts.css",
-  "css/rollbar.svg",
   "fonts/google-sans.woff2",
   "icons/apple-touch-icon.png",
   "icons/favicon-32.png",
