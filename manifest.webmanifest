@@ -9,7 +9,7 @@
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#FFFFFF",
-  "theme_color": "#E5E5E5",
+  "theme_color": "#F5F5F5",
   "lang": "id",
   "dir": "ltr",
   "categories": ["productivity", "utilities", "lifestyle"],

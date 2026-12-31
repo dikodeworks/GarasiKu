@@ -57,7 +57,7 @@ Skrip lain: `npm test` (cek logika jatuh tempo, kalender & notifikasi), `npm run
 - Lakukan **Export Backup JSON** berkala (Pengaturan). Membersihkan data situs di browser akan menghapus data.
 
 ## Struktur
-Header mengikuti gaya kartu menu Titik Temu (blok CSS "Header" di `index.html`). Latar: `css/carbon.svg` (serat karbon perak; kilapnya di CSS `body::before`). Logo aktif: `logo/v2`; `logo/final` adalah logo lama.
+Header mengikuti gaya kartu menu Titik Temu (blok CSS "Header" di `index.html`). Latar: abu-abu muda polos `#F5F5F5` (`bg-neutral-100` di `<body>`; samakan dengan `theme-color`) dengan dua cahaya bergerak berwarna logo (`body::before`/`::after`, berhenti saat `prefers-reduced-motion`). Logo aktif: `logo/v2`; `logo/final` adalah logo lama.
 
 ```
 index.html            aplikasi (Tailwind class discan dari file ini)

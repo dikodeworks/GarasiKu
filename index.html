@@ -7,7 +7,7 @@
     <meta name="description" content="Garasiku: pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan lokal dan bisa dipakai tanpa internet.">
 
     <!-- PWA -->
-    <meta name="theme-color" content="#E5E5E5">
+    <meta name="theme-color" content="#F5F5F5">
     <meta name="color-scheme" content="light">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=3">
@@ -57,14 +57,13 @@
             padding-left: env(safe-area-inset-left);
             padding-right: env(safe-area-inset-right);
         }
-        /* Elemen fixed, bukan background-attachment: fixed (tidak jalan di iOS) */
-        body::before { content: ''; position: fixed; z-index: -1; inset: 0; pointer-events: none;
-            /* Karbon perak mengilap: pantulan lampu garasi di lapisan pernis, lalu anyaman seratnya */
-            background:
-                linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, .1) 18.2%, rgba(255, 255, 255, .55) 36%, rgba(255, 255, 255, .05) 36.3%, transparent 58%, rgba(255, 255, 255, .45) 70%, transparent 70.3%),
-                url('css/carbon.svg') 0 0 / 24px;
-        }
-        /* Kartu putih agar terpisah dari motif karbon */
+        /* Latar: cahaya merah & hitam logo bergerak pelan; alpha dijaga rendah agar teks tetap terbaca */
+        body::before, body::after { content: ''; position: fixed; z-index: -1; width: 120vmax; height: 120vmax; border-radius: 50%; pointer-events: none; animation: glow 16s ease-in-out infinite alternate; }
+        body::before { top: -60vmax; right: -50vmax; background: radial-gradient(closest-side, rgba(255, 59, 48, .18), rgba(255, 59, 48, 0)); --to: translate(-55vw, 45vh); }
+        body::after { bottom: -60vmax; left: -50vmax; background: radial-gradient(closest-side, rgba(17, 17, 17, .1), rgba(17, 17, 17, 0)); --to: translate(55vw, -45vh); animation-duration: 21s; }
+        @keyframes glow { to { transform: var(--to); } }
+        @media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
+        /* Kartu putih agar terpisah dari latar abu-abu */
         main .bg-surface.rounded-\[28px\] { background: #fff; box-shadow: 0 0 0 1px rgba(17, 17, 17, .1); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { scrollbar-width: none; }
@@ -151,7 +150,7 @@
         html { color-scheme: light; }
     </style>
 </head>
-<body class="bg-neutral-200 text-ink font-sans min-h-full flex flex-col transition-colors duration-200">
+<body class="bg-neutral-100 text-ink font-sans min-h-full flex flex-col transition-colors duration-200">
 
     <!-- HEADER -->
     <header class="site-head">
