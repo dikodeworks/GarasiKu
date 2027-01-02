@@ -3,5 +3,9 @@
   "compatibility_date": "2026-12-17",
   "assets": { "directory": "." },
   "workers_dev": true,
-  "routes": [{ "pattern": "garasiku.dikodeworks.my.id", "custom_domain": true }]
+  // Domain lama tetap aktif: data pengguna tersimpan per domain dan harus di-export dari sana dulu.
+  "routes": [
+    { "pattern": "garasi.dikodeworks.my.id", "custom_domain": true },
+    { "pattern": "garasiku.dikodeworks.my.id", "custom_domain": true }
+  ]
 }
