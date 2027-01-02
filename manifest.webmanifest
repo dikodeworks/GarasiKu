@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Garasiku — Pengingat Servis, Pajak & SIM",
-  "short_name": "Garasiku",
+  "name": "Garasi · Pengingat Perawatan Kendaraan",
+  "short_name": "Garasi",
   "description": "Catat servis kendaraan, pantau jatuh tempo pajak PKB dan masa berlaku SIM. Bisa dipakai tanpa internet, data tersimpan di perangkat.",
   "start_url": "./?source=pwa",
   "scope": "./",

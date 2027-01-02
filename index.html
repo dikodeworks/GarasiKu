@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <title>Garasi · Pengingat Perawatan Kendaraan</title>
-    <meta name="description" content="Garasiku: pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan lokal dan bisa dipakai tanpa internet.">
+    <meta name="description" content="Garasi: pengingat servis, pajak PKB, dan masa berlaku SIM. Data tersimpan lokal dan bisa dipakai tanpa internet.">
 
     <!-- PWA -->
     <meta name="theme-color" content="#F5F5F5">
@@ -13,10 +13,10 @@
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
-    <meta name="application-name" content="Garasiku">
+    <meta name="application-name" content="Garasi">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Garasiku">
+    <meta name="apple-mobile-web-app-title" content="Garasi">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="format-detection" content="telephone=no">
 
@@ -422,7 +422,7 @@
                     <p id="installStatus" class="text-neutral-600 leading-relaxed"></p>
                     <button id="installBtn" onclick="promptInstall()" class="hidden w-full inline-flex items-center justify-center space-x-2 py-2 rounded-full bg-primary text-white font-semibold hover:bg-primary-dark transition">
                         <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>Pasang Garasiku</span>
+                        <span>Pasang Garasi</span>
                     </button>
                     <div id="installHelp" class="space-y-1.5 text-neutral-600 leading-relaxed"></div>
                 </div>
@@ -662,7 +662,7 @@
 
     <!-- TOAST VERSI BARU -->
     <div id="updateToast" class="above-nav hidden fixed left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 rounded-2xl bg-ink text-white shadow-xl px-4 py-3 text-xs flex items-center justify-between gap-3" style="bottom: calc(1rem + env(safe-area-inset-bottom));">
-        <span>Versi baru Garasiku tersedia.</span>
+        <span>Versi baru Garasi tersedia.</span>
         <button onclick="applyUpdate()" class="px-3 py-1.5 rounded-full bg-primary text-white font-semibold">Muat Ulang</button>
     </div>
 
@@ -1305,9 +1305,9 @@
             document.getElementById('alertBtn').classList.toggle('hidden', permission !== 'default');
             document.getElementById('alertStatus').textContent = {
                 granted: `Notifikasi perangkat aktif, mulai ${WARN_DAYS} hari sebelum jatuh tempo. Agar tetap diingatkan saat aplikasi lama tidak dibuka, tambahkan juga ke Google Calendar.`,
-                denied: 'Notifikasi diblokir. Izinkan Garasiku lewat pengaturan notifikasi browser atau perangkat.',
+                denied: 'Notifikasi diblokir. Izinkan Garasi lewat pengaturan notifikasi browser atau perangkat.',
                 default: `Dapatkan notifikasi di perangkat ini mulai ${WARN_DAYS} hari sebelum jatuh tempo.`
-            }[permission] || 'Browser ini belum mendukung notifikasi. Di iPhone, pasang dulu Garasiku ke Layar Utama lalu buka dari sana.';
+            }[permission] || 'Browser ini belum mendukung notifikasi. Di iPhone, pasang dulu Garasi ke Layar Utama lalu buka dari sana.';
         }
 
         async function enableAlerts() {
@@ -2029,7 +2029,7 @@
 
             // iOS (aplikasi terpasang): unduhan Blob sering tidak berfungsi, pakai lembar Bagikan
             if (getPlatform() === 'ios' && isStandalone() && navigator.canShare && navigator.canShare({ files: [file] })) {
-                navigator.share({ files: [file], title: 'Backup Garasiku' }).catch(() => {});
+                navigator.share({ files: [file], title: 'Backup Garasi' }).catch(() => {});
                 return;
             }
             const url = URL.createObjectURL(file);
@@ -2051,7 +2051,7 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (!parsed || !(Array.isArray(parsed.vehicles) || Array.isArray(parsed.serviceLogs))) {
-                        alert('Format file tidak dikenali. Gunakan file hasil Export Backup JSON dari Garasiku.');
+                        alert('Format file tidak dikenali. Gunakan file hasil Export Backup JSON dari Garasi.');
                         return;
                     }
                     if (!confirm('Import akan menimpa semua data saat ini. Lanjutkan?')) return;
@@ -2116,21 +2116,21 @@
 
         const INSTALL_STEPS = {
             ios: [
-                'Buka Garasiku di <b>Safari</b> (browser lain juga bisa di iOS 16.4+).',
+                'Buka Garasi di <b>Safari</b> (browser lain juga bisa di iOS 16.4+).',
                 'Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).',
                 'Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.',
                 'Catatan: data aplikasi terpasang terpisah dari Safari. Pindahkan data lewat Export/Import Backup JSON.'
             ],
             android: [
-                'Buka Garasiku di <b>Chrome</b>.',
-                'Ketuk tombol <b>Pasang Garasiku</b>, atau menu <b>⋮</b> → <b>Instal aplikasi</b> / <b>Tambahkan ke layar utama</b>.'
+                'Buka Garasi di <b>Chrome</b>.',
+                'Ketuk tombol <b>Pasang Garasi</b>, atau menu <b>⋮</b> → <b>Instal aplikasi</b> / <b>Tambahkan ke layar utama</b>.'
             ],
             mac: [
                 '<b>Safari 17+</b>: menu <b>File → Tambahkan ke Dock</b>.',
-                '<b>Chrome / Edge</b>: klik ikon pasang di address bar, atau tombol <b>Pasang Garasiku</b>.'
+                '<b>Chrome / Edge</b>: klik ikon pasang di address bar, atau tombol <b>Pasang Garasi</b>.'
             ],
             windows: [
-                '<b>Edge / Chrome</b>: klik ikon pasang di address bar, atau tombol <b>Pasang Garasiku</b>.',
+                '<b>Edge / Chrome</b>: klik ikon pasang di address bar, atau tombol <b>Pasang Garasi</b>.',
                 'Alternatif Edge: menu <b>⋯ → Aplikasi → Instal situs ini sebagai aplikasi</b>.'
             ],
             other: ['Gunakan Chrome, Edge, atau Safari terbaru, lalu pilih <b>Instal</b> / <b>Tambahkan ke Layar Utama</b> dari menu browser.']
@@ -2146,7 +2146,7 @@
             const help = document.getElementById('installHelp');
             if (status) {
                 status.textContent = standalone
-                    ? 'Garasiku sudah berjalan sebagai aplikasi terpasang.'
+                    ? 'Garasi sudah berjalan sebagai aplikasi terpasang.'
                     : 'Pasang agar bisa dibuka dari layar utama/dock dan dipakai tanpa internet.';
             }
             if (btn) btn.classList.toggle('hidden', standalone || !canPrompt);
@@ -2178,7 +2178,7 @@
 
         function initPWA() {
             const label = document.getElementById('appVersionLabel');
-            if (label) label.textContent = 'Garasiku v' + APP_VERSION;
+            if (label) label.textContent = 'Garasi v' + APP_VERSION;
 
             updateInstallUI();
 

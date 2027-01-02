@@ -25,7 +25,7 @@ location = /manifest.webmanifest { default_type application/manifest+json; add_h
 ## 3. Cara pasang
 | Platform | Langkah |
 |---|---|
-| Android (Chrome) | Tombol **Pasang Garasiku** di Pengaturan, atau menu ⋮ → Instal aplikasi |
+| Android (Chrome) | Tombol **Pasang Garasi** di Pengaturan, atau menu ⋮ → Instal aplikasi |
 | iPhone / iPad | Safari → **Bagikan** → **Tambah ke Layar Utama** (iOS 16.4+ juga bisa dari browser lain) |
 | macOS | Safari 17+: **File → Tambahkan ke Dock**. Chrome/Edge: ikon pasang di address bar |
 | Windows | Edge/Chrome: ikon pasang di address bar, atau menu ⋯ → Aplikasi → Instal |
